@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
-import { siteConfig } from "@/lib/site";
-
 type PromoSlide = {
   src: string;
   alt: string;
@@ -14,19 +12,8 @@ type PromoSlide = {
   label: string;
 };
 
+// Add more slides here to turn the popup back into a carousel; arrows and dots only show for 2+ slides.
 const slides: PromoSlide[] = [
-  {
-    src: siteConfig.assets.media.hajjPackagePosters[0],
-    alt: "Hajj Special Package - 26 Days with Al Shohda Hotel, starting from Rs. 1,790,000",
-    href: "/hajj-packages",
-    label: "Hajj Package",
-  },
-  {
-    src: siteConfig.assets.media.hajjPackagePosters[1],
-    alt: "Hajj Fixed Aziziya Package, starting from Rs. 1,610,000",
-    href: "/hajj-packages",
-    label: "Hajj Package",
-  },
   {
     src: "/UmrahPkgDec.jpeg",
     alt: "December 2026 Umrah Package - 21 Days starting from Rs. 258,500",
@@ -55,13 +42,15 @@ export function PromoPopup() {
     }, 2000);
   }, []);
 
+  const hasMany = slides.length > 1;
+
   useEffect(() => {
-    if (!open) return;
+    if (!open || !hasMany) return;
     startTimer();
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [open, startTimer]);
+  }, [open, hasMany, startTimer]);
 
   function close() {
     setOpen(false);
@@ -95,13 +84,13 @@ export function PromoPopup() {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left arrow */}
-        <button
+        {hasMany && <button
           onClick={prev}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow-lg transition-colors hover:bg-white sm:h-12 sm:w-12"
           aria-label="Previous"
         >
           <ChevronLeft size={24} />
-        </button>
+        </button>}
 
         {/* Poster card */}
         <div className="relative flex-1">
@@ -134,7 +123,7 @@ export function PromoPopup() {
           </Link>
 
           {/* Dots */}
-          <div className="mt-3 flex justify-center gap-2">
+          {hasMany && <div className="mt-3 flex justify-center gap-2">
             {slides.map((_, i) => (
               <button
                 key={i}
@@ -147,17 +136,17 @@ export function PromoPopup() {
                 aria-label={`Go to slide ${i + 1}`}
               />
             ))}
-          </div>
+          </div>}
         </div>
 
         {/* Right arrow */}
-        <button
+        {hasMany && <button
           onClick={next}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow-lg transition-colors hover:bg-white sm:h-12 sm:w-12"
           aria-label="Next"
         >
           <ChevronRight size={24} />
-        </button>
+        </button>}
       </div>
     </div>
   );

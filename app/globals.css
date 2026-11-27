@@ -220,3 +220,9 @@ a {
 body:has([data-admin-area]) #saas-chatbot-widget {
   display: none !important;
 }
+
+/* Text callout next to the chatbot launcher (components/floating-actions.tsx):
+   visible only once the widget has mounted and while its chat window is closed. */
+body:has(#saas-chatbot-widget:not(.saas-chatbot-open)) .chatbot-label {
+  display: flex;
+}
