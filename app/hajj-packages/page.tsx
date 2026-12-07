@@ -10,9 +10,9 @@ import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Hajj Packages",
+  title: "Private Hajj 2027 Packages from Pakistan | Al Muallim Travels",
   description:
-    "Explore Hajj packages with guidance, pre-travel preparation, and trusted service from AlMuallim Travels and Tours.",
+    "Explore private Hajj 2027 packages from Pakistan with hotel accommodation, guided Hajj preparation and travel support. Contact Al Muallim Travels for details.",
   path: "/hajj-packages",
 });
 
