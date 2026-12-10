@@ -9,9 +9,9 @@ import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Umrah Packages",
+  title: "Umrah Packages from Pakistan - Al Muallim Travels",
   description:
-    "Discover Umrah packages for individuals, families, and guided groups with trusted support from AlMuallim Travels and Tours.",
+    "Umrah packages from Pakistan for individuals, families and guided groups. Hotels near Haram, visa and flights. Book with AlMuallim Travels and Tours.",
   path: "/umrah-packages",
 });
 
