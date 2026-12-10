@@ -25,9 +25,9 @@ const bodyFont = Manrope({
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "Trusted Hajj, Umrah and Tours",
+    title: "Hajj & Umrah Packages from Pakistan | Al Muallim Travels",
     description:
-      "AlMuallim Travels and Tours offers trusted Hajj, Umrah, Pakistan tours, and training with guidance from Mufti Furqan Mamji.",
+      "Al Muallim Travels: Umrah and Hajj packages from Pakistan with hotels near Haram, visa, flights and guided support. Get a free quote.",
   }),
   verification: {
     google: "GCY4f7-Md6iXani0ofQhjwcrnQlCwc4iH-bKpjeWOeo",
