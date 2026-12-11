@@ -19,51 +19,53 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
   const built = new Set(builtSlugs);
 
   return (
-    <article className="journey-blog-article section-shell pb-20 pt-32 sm:pt-36">
-      <header>
-        <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-          <ArrowLeft className="h-4 w-4" />
-          All articles
-        </Link>
+    <article className="pb-20">
+      <div className="journey-blog-article section-shell pt-32 sm:pt-36">
+        <header>
+          <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            <ArrowLeft className="h-4 w-4" />
+            All articles
+          </Link>
 
-        <span className="mt-6 block w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-          {post.category}
-        </span>
-        <h1 className="mt-4 max-w-5xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{post.title}</h1>
-        {post.excerpt && <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">{post.excerpt}</p>}
+          <span className="mt-6 block w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            {post.category}
+          </span>
+          <h1 className="mt-4 max-w-5xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{post.title}</h1>
+          {post.excerpt && <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">{post.excerpt}</p>}
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          {post.authorName && (
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+            {post.authorName && (
+              <span className="inline-flex items-center gap-1.5">
+                <UserRound className="h-4 w-4" />
+                {post.authorName}
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5">
-              <UserRound className="h-4 w-4" />
-              {post.authorName}
+              <CalendarDays className="h-4 w-4" />
+              {formatPublicDate(post.publishedAt)}
             </span>
-          )}
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarDays className="h-4 w-4" />
-            {formatPublicDate(post.publishedAt)}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-4 w-4" />
-            {post.readingMinutes} min read
-          </span>
-        </div>
-      </header>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-4 w-4" />
+              {post.readingMinutes} min read
+            </span>
+          </div>
+        </header>
 
-      {post.coverImage && (
-        <figure className="mt-8 overflow-hidden rounded-[2rem] bg-secondary/40 shadow-glow">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={cloudinaryUrl(post.coverImage.publicId, COVER_TRANSFORM)}
-            alt={post.coverImage.alt}
-            width={1200}
-            height={675}
-            className="block aspect-video w-full object-cover lg:aspect-[5/2]"
-          />
-        </figure>
-      )}
+        {post.coverImage && (
+          <figure className="mt-8 overflow-hidden rounded-[2rem] bg-secondary/40 shadow-glow">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={cloudinaryUrl(post.coverImage.publicId, COVER_TRANSFORM)}
+              alt={post.coverImage.alt}
+              width={1200}
+              height={675}
+              className="block aspect-video w-full object-cover lg:aspect-[5/2]"
+            />
+          </figure>
+        )}
+      </div>
 
-      <div className="mx-auto mt-10 max-w-3xl">
+      <div className="section-shell mt-10">
         <div
           className="post-content prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary prose-blockquote:border-l-accent prose-img:rounded-2xl"
           dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.contentHtml) }}
@@ -111,7 +113,7 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
       </div>
 
       {related.length > 0 && (
-        <section className="mx-auto mt-20 max-w-6xl">
+        <section className="section-shell mt-20">
           <h2 className="font-display text-3xl font-semibold tracking-tight">Keep reading</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
