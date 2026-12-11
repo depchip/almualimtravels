@@ -1,3 +1,4 @@
+import { Maximize2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -52,17 +53,28 @@ export function HajjTrainingPosters({
 
           <div className="grid gap-5 md:grid-cols-2">
             {siteConfig.assets.media.hajjTrainingPosters.map((poster, index) => (
-              <div key={poster} className="gold-ring group overflow-hidden rounded-[1.75rem] bg-white p-3">
+              <a
+                key={poster}
+                href={poster}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View full Hajj training poster ${index + 1} (opens in a new tab)`}
+                className="gold-ring group block overflow-hidden rounded-[1.75rem] bg-white p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffda39]"
+              >
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
                   <Image
                     src={poster}
-                    alt={`Upcoming Hajj training poster ${index + 1}`}
+                    alt={`Hajj training schedule poster ${index + 1}`}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                    className="object-contain"
+                    sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 320px"
                   />
                 </div>
-              </div>
+                <span className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-foreground group-hover:underline">
+                  <Maximize2 size={15} aria-hidden="true" />
+                  View full poster
+                </span>
+              </a>
             ))}
           </div>
         </div>
