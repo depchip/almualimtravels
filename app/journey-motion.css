@@ -486,16 +486,15 @@
 .journey-site .journey-hero-scene[data-service="visa"] img {
   object-position: 53% 86%;
 }
-/* Give the photo its own space alongside the headline on wide screens. */
-@media (min-width: 1000px) {
-  .journey-hero-backgrounds {
-    inset-inline-start: 34%;
-    mask-image: linear-gradient(to right, transparent, #000 37%);
-  }
-  .journey-site .journey-original-hero .journey-hero-shade {
-    background:
-      linear-gradient(180deg, #040a1340, transparent 30%, transparent 58%, #050a15da),
-      linear-gradient(90deg, #090e17 25%, #090e17e6 40%, #090e1726 65%, transparent 80%);
+/* Keep the subject visible in the middle and reserve the strongest shade for copy and controls. */
+.journey-site .journey-original-hero:has(.journey-hero-scene[data-service][data-active="true"]) .journey-hero-shade {
+  background:
+    linear-gradient(180deg, #040a1326, transparent 35%, #050a151c 65%, #050a15de),
+    linear-gradient(90deg, #030a12de, #030a1299 32%, #030a121a 55%, transparent 75%);
+}
+@media (max-width: 650px) {
+  .journey-site .journey-original-hero:has(.journey-hero-scene[data-service][data-active="true"]) .journey-hero-shade {
+    background: linear-gradient(180deg, #040a1350, #050a151f 24%, #050a15b8 55%, #050a15eb);
   }
 }
 .journey-service-details {
