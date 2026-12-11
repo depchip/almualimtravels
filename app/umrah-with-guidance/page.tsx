@@ -46,25 +46,27 @@ export default function UmrahWithGuidancePage() {
         description="Travel with Mufti Furqan Mamji in an Umrah experience centered on Islamic guidance, practical preparation, and calm confidence throughout the journey."
       />
 
-      <section className="section-shell section-space grid items-center gap-8 lg:grid-cols-[minmax(0,38rem)_20rem] lg:justify-center lg:gap-10">
-        <div className="mesh-panel gold-ring rounded-[2rem] p-6 sm:p-8">
-          <SectionHeading
-            eyebrow="About Mufti"
-            title="Guidance rooted in knowledge and service"
-            description="Mufti Furqan Mamji personally leads groups for Umrah, conducts training sessions, and shares educational reminders through accessible online content."
-          />
-          <div className="mt-8 space-y-4 text-sm leading-7 text-muted-foreground">
-            <p>His role goes beyond logistics. He helps pilgrims prepare their hearts, understand the rites, and travel with greater sincerity and confidence.</p>
-            <p>This combination of scholarship, experience, and accessibility gives the journey a deeply reassuring foundation for individuals and families alike.</p>
+      <section className="section-shell section-space" id="about-mufti">
+        <div className="mesh-panel gold-ring grid items-center gap-6 rounded-[2rem] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12 lg:p-10">
+          <div className="max-w-3xl">
+            <SectionHeading
+              eyebrow="About Mufti"
+              title="Guidance rooted in knowledge and service"
+              description="Mufti Furqan Mamji personally leads groups for Umrah, conducts training sessions, and shares educational reminders through accessible online content."
+            />
+            <div className="mt-8 space-y-4 text-sm leading-7 text-muted-foreground">
+              <p>His role goes beyond logistics. He helps pilgrims prepare their hearts, understand the rites, and travel with greater sincerity and confidence.</p>
+              <p>This combination of scholarship, experience, and accessibility gives the journey a deeply reassuring foundation for individuals and families alike.</p>
+            </div>
           </div>
-        </div>
 
-        <div className="mx-auto w-full max-w-xs">
-          <TourHighlightVideo
-            src={siteConfig.assets.media.umrahHero}
-            poster="/assets/media/images/umrah/guided-umrah-video.webp"
-            title="A glimpse of guided Umrah"
-          />
+          <div className="mx-auto w-full max-w-72">
+            <TourHighlightVideo
+              src={siteConfig.assets.media.umrahHero}
+              poster="/assets/media/images/umrah/guided-umrah-video.webp"
+              title="A glimpse of guided Umrah"
+            />
+          </div>
         </div>
       </section>
 
