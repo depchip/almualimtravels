@@ -25,8 +25,8 @@ export function UpcomingDepartures() {
   return (
     <section className="section-shell section-space" id="upcoming-departures" aria-labelledby="departures-title">
       <div id="departures-title">
-        <SectionHeading eyebrow="Hajj & Umrah" title="Upcoming departures"
-          description="Compare guided Hajj and Umrah packages, then open the package details or view the full poster." />
+        <SectionHeading eyebrow="Upcoming Departure" title="Upcoming departures"
+          description="Choose between the Special 26-day Hajj Package and the Fixed Aziziya Package, both guided by Mufti Furqan Ahmed Majji." />
       </div>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {packages.map((pkg) => (
@@ -56,6 +56,22 @@ export function UpcomingDepartures() {
           </article>
         ))}
       </div>
+      <details className="mt-6 rounded-2xl border border-[#263850] bg-[#101823]">
+        <summary className="cursor-pointer px-5 py-4 font-semibold text-[#ffdb3b]">
+          View all original Hajj and Umrah posters
+        </summary>
+        <div className="grid gap-5 p-5 pt-0 sm:grid-cols-2 xl:grid-cols-3">
+          {packages.map((pkg) => (
+            <a key={pkg.href} href={pkg.poster} target="_blank" rel="noreferrer"
+               aria-label={`Open full-size poster for ${pkg.title} (opens in a new tab)`}
+               className="rounded-xl border border-[#263850] p-3">
+              <Image src={pkg.poster} alt={`${pkg.title} poster`} width={800} height={1000}
+                     className="h-auto w-full rounded-lg" />
+              <span className="mt-3 block text-sm font-semibold text-white">{pkg.title}</span>
+            </a>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
