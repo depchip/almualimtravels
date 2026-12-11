@@ -13,7 +13,7 @@ const themeStyles: Record<TravelPackage["theme"], string> = {
   International: "from-indigo-950 via-blue-700 to-sky-400",
 };
 
-type CardPackage = Pick<TravelPackage, "id" | "theme" | "title" | "heroLabel" | "duration" | "location" | "highlights" | "posterImage" | "pricingTiers"> &
+type CardPackage = Pick<TravelPackage, "id" | "theme" | "title" | "heroLabel" | "duration" | "location" | "highlights" | "posterImage" | "pricingTiers" | "cardImage" | "cardImageAlt"> &
   Partial<Pick<TravelPackage, "subtitle" | "price" | "summary">>;
 
 function getPackageImage(pkg: CardPackage) {
@@ -41,7 +41,7 @@ export function PackageCard({
   posterPreview?: string;
   action?: { href: string; label: string };
 }) {
-  const packageImage = getPackageImage(pkg);
+  const packageImage = pkg.cardImage ?? getPackageImage(pkg);
   const isSacredPackage = pkg.theme === "Hajj" || pkg.theme === "Umrah";
 
   return (
@@ -57,7 +57,7 @@ export function PackageCard({
               <div data-motion-tilt-layer className="absolute inset-0">
               <Image
                 src={packageImage}
-                alt={pkg.location}
+                alt={pkg.cardImageAlt ?? pkg.location}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"

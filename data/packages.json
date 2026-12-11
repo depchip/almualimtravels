@@ -243,6 +243,8 @@
   },
   {
     "id": "international-turkey-classic",
+    "cardImage": "/assets/media/images/hero/world-tour.webp",
+    "cardImageAlt": "Istanbul waterfront and mosque skyline across the Bosphorus",
     "type": "International Tour",
     "title": "Turkey Classic Tour",
     "subtitle": "A curated international tour with history and comfort",
@@ -270,6 +272,8 @@
   },
   {
     "id": "international-dubai-delight",
+    "cardImage": "/assets/media/images/hero/dubai-skyline-card.webp",
+    "cardImageAlt": "Dubai skyline and Burj Khalifa reflected in the water at night",
     "type": "International Tour",
     "title": "Dubai Delight Tour",
     "subtitle": "A short international city escape with premium support",

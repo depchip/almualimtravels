@@ -39,6 +39,8 @@ export type TravelPackage = {
   inclusions: string[];
   bookingCategories: string[];
   posterImage?: string;
+  cardImage?: string;
+  cardImageAlt?: string;
   maktab?: string;
   zone?: string;
   qurbaniIncluded?: boolean;
