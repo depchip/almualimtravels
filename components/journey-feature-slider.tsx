@@ -88,6 +88,7 @@ const slides = [
   },
   {
     title: "Ticketing Services",
+    focalPoint: "ticketing",
     eyebrow: "Your Next Journey Starts Here",
     image: "/assets/media/images/hero/ticketing.webp",
     webp: undefined,
@@ -104,6 +105,7 @@ const slides = [
   },
   {
     title: "Worldwide Visa Services",
+    focalPoint: "visa",
     eyebrow: "Prepare for What’s Ahead",
     image: "/assets/media/images/hero/visa-services.webp",
     webp: undefined,
@@ -227,6 +229,7 @@ export function JourneyHeroBackground() {
         <picture
           key={slide.title}
           className="journey-hero-picture journey-hero-scene"
+          data-service={slide.focalPoint}
           data-active={i === active}
         >
           {slide.webp && <source srcSet={slide.webp} type="image/webp" />}
