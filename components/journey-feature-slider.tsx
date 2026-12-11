@@ -97,14 +97,14 @@ const slides = [
   },
   {
     title: "Ticketing Services",
-    desktopImage: "/assets/media/images/hero/ticketing-2k.webp",
+    desktopImage: "/assets/media/images/hero/ticketing-takeoff-desktop.webp",
     headline: ["Book Your", "Next Flight"],
     focalPoint: "ticketing",
     eyebrow: "Your Next Journey Starts Here",
-    image: "/assets/media/images/hero/ticketing.webp",
+    image: "/assets/media/images/hero/ticketing-takeoff.webp",
     webp: undefined,
-    card: "/assets/media/images/hero/ticketing-card.webp",
-    alt: "An airplane wing above scattered clouds",
+    card: "/assets/media/images/hero/ticketing-takeoff-card.webp",
+    alt: "A passenger jet climbing into blue sky after takeoff",
     description:
       "Share your destination and travel dates. Our team can help you explore flight options and arrange your next booking.",
     cardTitle: "Air Tickets — Let’s Get You There",
