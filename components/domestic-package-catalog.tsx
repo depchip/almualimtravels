@@ -1,31 +1,37 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { PackageCard } from "@/components/package-card";
+import tours from "@/data/domestic-tour-posters.json";
+import { siteConfig } from "@/lib/site";
 
-const packageCodes = Array.from({ length: 70 }, (_, index) =>
-  String(index + 1).padStart(3, "0"),
-);
 const pageSize = 12;
 const posterDirectory = "/assets/media/posters/domestic";
+const inquiryNumber = siteConfig.phoneNumbers[0].replace(/\D/g, "");
 
 export function DomesticPackageCatalog() {
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(pageSize);
-  const query = search.trim().replace(/^pt\s*/i, "").replace(/^0+(?=\d)/, "");
-  const matches = packageCodes.filter((code) => String(Number(code)).startsWith(query));
+  const query = search.trim().toLowerCase();
+  const codeQuery = /^(?:pt\s*)?\d+$/.test(query)
+    ? query.replace(/^pt\s*/, "").padStart(3, "0")
+    : null;
+  const matches = tours.filter(({ code, title, location, departure }) =>
+    codeQuery
+      ? code === codeQuery
+      : [title, location, departure].some((value) => value?.toLowerCase().includes(query)),
+  );
   const visible = matches.slice(0, limit);
 
   return (
     <div className="mt-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <label className="grid w-full max-w-xs gap-2 text-sm font-medium">
-          Find a package by code
+          Find a tour by destination or code
           <input
             type="search"
             value={search}
-            placeholder="e.g. PT 069"
+            placeholder="e.g. Kashmir or PT 069"
             onChange={(event) => {
               setSearch(event.target.value);
               setLimit(pageSize);
@@ -40,36 +46,34 @@ export function DomesticPackageCatalog() {
 
       {visible.length === 0 ? (
         <p className="rounded-xl border border-border p-5 text-muted-foreground">
-          No matching package codes. Try a number from 001 to 070.
+          No matching tours. Try another destination or a code from PT 001 to PT 070.
         </p>
       ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-          {visible.map((code) => (
-            <li key={code}>
-              <a
-                href={`${posterDirectory}/pt-${code}.webp`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open package PT ${code} poster in a new tab`}
-                className="group block overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary focus-visible:border-primary"
-              >
-                <div className="relative aspect-[4/5] bg-background">
-                  <Image
-                    src={`${posterDirectory}/pt-${code}-thumb.webp`}
-                    alt=""
-                    fill
-                    unoptimized
-                    className="object-contain"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-2 p-3 text-sm font-semibold sm:p-4">
-                  <span>PT {code}</span>
-                  <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-primary" />
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {visible.map((tour) => {
+            const code = `PT ${tour.code}`;
+            const poster = `${posterDirectory}/pt-${tour.code}`;
+            const message = encodeURIComponent(`Hello, I'd like to ask about ${code} (${tour.title}). Please share the current price and available dates.`);
+            return (
+              <PackageCard
+                key={tour.code}
+                pkg={{
+                  id: tour.code,
+                  title: tour.title,
+                  theme: "Domestic",
+                  heroLabel: code,
+                  duration: tour.duration,
+                  location: tour.location ?? tour.title,
+                  subtitle: tour.departure ? `Departs from ${tour.departure}` : undefined,
+                  highlights: tour.highlights ?? [],
+                  posterImage: `${poster}.webp`,
+                }}
+                posterPreview={`${poster}-thumb.webp`}
+                action={{ href: `https://wa.me/${inquiryNumber}?text=${message}`, label: "Ask for price and dates" }}
+              />
+            );
+          })}
+        </div>
       )}
 
       {visible.length < matches.length ? (

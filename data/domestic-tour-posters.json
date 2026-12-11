@@ -1,0 +1,573 @@
+[
+  {
+    "code": "001",
+    "title": "Galiyat",
+    "duration": "4 days / 3 nights",
+    "departure": "Islamabad",
+    "location": "Murree, Bhurban, Ayubia, Nathia Gali & Kashmir",
+    "highlights": [
+      "Private transport",
+      "Hotel bookings",
+      "Customizable itinerary"
+    ]
+  },
+  {
+    "code": "002",
+    "title": "Galiyat Private Tour",
+    "duration": "4 days / 3 nights",
+    "departure": "Islamabad",
+    "location": "Murree, Bhurban, Nathia Gali & Kashmir",
+    "highlights": [
+      "Customizable private tour"
+    ]
+  },
+  {
+    "code": "003",
+    "title": "Galiyat Private Tour",
+    "duration": "4 days / 3 nights",
+    "departure": "Islamabad",
+    "location": "Murree, Bhurban, Ayubia & Nathia Gali",
+    "highlights": [
+      "Private transport",
+      "Hotel options",
+      "Scenic sightseeing"
+    ]
+  },
+  {
+    "code": "004",
+    "title": "Galiyat",
+    "duration": "3 days / 2 nights",
+    "departure": "Islamabad",
+    "location": "Murree, Bhurban, Ayubia & Nathia Gali"
+  },
+  {
+    "code": "005",
+    "title": "Kashmir",
+    "duration": "5 days / 4 nights",
+    "location": "Neelum Valley & Arang Kel"
+  },
+  {
+    "code": "006",
+    "title": "Kashmir",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad",
+    "location": "Neelum Valley & Sharda",
+    "highlights": [
+      "Sightseeing",
+      "Private transport",
+      "Customizable itinerary"
+    ]
+  },
+  {
+    "code": "007",
+    "title": "Kashmir",
+    "duration": "6 days / 5 nights",
+    "departure": "Islamabad",
+    "location": "Ratti Gali & Arang Kel"
+  },
+  {
+    "code": "008",
+    "title": "Kashmir",
+    "duration": "7 days / 6 nights",
+    "departure": "Islamabad",
+    "location": "Arang Kel & Taobat"
+  },
+  {
+    "code": "009",
+    "title": "Kashmir",
+    "duration": "8 days / 7 nights",
+    "departure": "Islamabad",
+    "location": "Arang Kel, Taobat & Ratti Gali",
+    "highlights": [
+      "Comfortable stay",
+      "Guided experience"
+    ]
+  },
+  {
+    "code": "010",
+    "title": "Kashmir",
+    "duration": "8 days / 5 nights",
+    "departure": "Karachi",
+    "location": "Arang Kel",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "011",
+    "title": "Kashmir & Shogran",
+    "duration": "9 days / 6 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "012",
+    "title": "Kashmir",
+    "duration": "9 days / 6 nights",
+    "location": "Arang Kel & Ratti Gali",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "013",
+    "title": "Kashmir",
+    "duration": "3 days / 2 nights",
+    "departure": "Islamabad",
+    "location": "Neelum Valley",
+    "highlights": [
+      "Waterfalls and scenic valleys"
+    ]
+  },
+  {
+    "code": "014",
+    "title": "Kashmir",
+    "duration": "4 days / 3 nights",
+    "departure": "Islamabad",
+    "location": "Neelum Valley & Arang Kel"
+  },
+  {
+    "code": "015",
+    "title": "Kashmir",
+    "duration": "4 days / 3 nights",
+    "departure": "Islamabad",
+    "location": "Neelum Valley & Sharda"
+  },
+  {
+    "code": "016",
+    "title": "Kashmir, Naran & Shogran",
+    "duration": "8 days / 7 nights",
+    "departure": "Islamabad",
+    "location": "Kashmir, Naran, Kaghan & Shogran"
+  },
+  {
+    "code": "017",
+    "title": "Kashmir & Shogran",
+    "duration": "6 days / 5 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "018",
+    "title": "Swat, Kalam & Malam Jabba",
+    "duration": "3 days / 2 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "019",
+    "title": "Swat, Kalam & Malam Jabba",
+    "duration": "4 days / 3 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "020",
+    "title": "Swat, Kalam & Malam Jabba",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "021",
+    "title": "Swat, Kalam & Malam Jabba",
+    "duration": "8 days / 5 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "022",
+    "title": "Swat & Shogran",
+    "duration": "10 days / 7 nights",
+    "departure": "Karachi",
+    "location": "Swat, Kalam, Malam Jabba & Shogran",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "023",
+    "title": "Swat & Kashmir",
+    "duration": "10 days / 7 nights",
+    "departure": "Karachi",
+    "location": "Swat, Kalam, Malam Jabba & Kashmir",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "024",
+    "title": "Swat, Kalam & Kumrat",
+    "duration": "7 days / 6 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "025",
+    "title": "Swat, Kalam & Kumrat",
+    "duration": "10 days / 7 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "026",
+    "title": "Swat & Shogran",
+    "duration": "6 days / 5 nights",
+    "departure": "Islamabad",
+    "location": "Swat, Kalam, Malam Jabba & Shogran",
+    "highlights": [
+      "Transport",
+      "Hotel accommodation"
+    ]
+  },
+  {
+    "code": "027",
+    "title": "Naran, Kaghan & Shogran",
+    "duration": "3 days / 2 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "028",
+    "title": "Naran, Kaghan & Babusar Top",
+    "duration": "3 days / 2 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "029",
+    "title": "Naran, Kaghan & Shogran",
+    "duration": "4 days / 3 nights",
+    "departure": "Islamabad",
+    "highlights": [
+      "Accommodation",
+      "Sightseeing and entry tickets",
+      "Meals and transport"
+    ]
+  },
+  {
+    "code": "030",
+    "title": "Naran, Kaghan & Shogran",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "031",
+    "title": "Naran, Shogran & Muzaffarabad",
+    "duration": "7 days / 6 nights",
+    "departure": "Islamabad",
+    "location": "Naran, Kaghan, Shogran & Muzaffarabad",
+    "highlights": [
+      "Family travel",
+      "Guided service"
+    ]
+  },
+  {
+    "code": "032",
+    "title": "Naran, Shogran & Nathia Gali",
+    "duration": "8 days / 5 nights",
+    "departure": "Karachi",
+    "location": "Naran, Kaghan, Shogran & Nathia Gali",
+    "highlights": [
+      "Road or train",
+      "Hotel stays"
+    ]
+  },
+  {
+    "code": "033",
+    "title": "Gilgit-Baltistan",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad",
+    "location": "Hoper, Naltar & Hunza",
+    "highlights": [
+      "Direct flight",
+      "Sightseeing and entry tickets",
+      "Travel insurance"
+    ]
+  },
+  {
+    "code": "034",
+    "title": "Hunza & Naran",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "035",
+    "title": "Hunza & Naran",
+    "duration": "6 days / 5 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "036",
+    "title": "Hunza, Gilgit & Naltar",
+    "duration": "7 days / 6 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "037",
+    "title": "Hunza, Naran & Fairy Meadows",
+    "duration": "7 days / 6 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "038",
+    "title": "Hunza, Naltar & Naran",
+    "duration": "8 days / 7 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "039",
+    "title": "Hunza, Naltar, Naran & Shogran",
+    "duration": "8 days",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "040",
+    "title": "Hunza, Skardu, Deosai & Naran",
+    "duration": "9 days / 8 nights",
+    "departure": "Islamabad",
+    "highlights": [
+      "Hotel stay",
+      "Breakfast",
+      "Pickup and drop-off"
+    ]
+  },
+  {
+    "code": "041",
+    "title": "Hunza, Naltar & Naran",
+    "duration": "10 days / 7 nights"
+  },
+  {
+    "code": "042",
+    "title": "Hunza, Naltar & Skardu",
+    "duration": "10 days / 9 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "043",
+    "title": "Hunza, Minimerg & Naran",
+    "duration": "10 days / 7 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "044",
+    "title": "Hunza & Minimerg",
+    "duration": "7 days / 6 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "045",
+    "title": "Hunza & Fairy Meadows",
+    "duration": "11 days / 8 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "046",
+    "title": "Explore Pakistan",
+    "duration": "12 days / 11 nights",
+    "departure": "Islamabad",
+    "highlights": [
+      "Transport and hotels",
+      "Breakfast and dinner",
+      "Sightseeing and entry tickets"
+    ]
+  },
+  {
+    "code": "047",
+    "title": "Naran, Hunza & Skardu",
+    "duration": "12 days / 9 nights",
+    "departure": "Karachi",
+    "location": "Naran, Hunza, Skardu, Deosai & Shigar",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "048",
+    "title": "Hunza & Naran",
+    "duration": "10 days / 7 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "049",
+    "title": "Skardu by Air",
+    "duration": "5 days / 4 nights",
+    "departure": "Karachi, Lahore or Islamabad",
+    "location": "Skardu",
+    "highlights": [
+      "Direct flights"
+    ]
+  },
+  {
+    "code": "050",
+    "title": "Skardu by Air",
+    "duration": "6 days / 5 nights",
+    "departure": "Karachi, Lahore or Islamabad",
+    "location": "Skardu",
+    "highlights": [
+      "Direct flights"
+    ]
+  },
+  {
+    "code": "051",
+    "title": "Skardu & Naran",
+    "duration": "6 days / 5 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "052",
+    "title": "Skardu & Naran",
+    "duration": "7 days / 6 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "053",
+    "title": "Skardu & Naran",
+    "duration": "8 days / 7 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "054",
+    "title": "Skardu & Minimerg",
+    "duration": "8 days / 7 nights",
+    "departure": "Karachi, Lahore or Islamabad",
+    "highlights": [
+      "Direct flights"
+    ]
+  },
+  {
+    "code": "055",
+    "title": "Skardu & Hunza",
+    "duration": "8 days / 7 nights",
+    "departure": "Karachi, Lahore or Islamabad",
+    "highlights": [
+      "Direct flights"
+    ]
+  },
+  {
+    "code": "056",
+    "title": "Skardu by Air",
+    "duration": "8 days / 7 nights",
+    "departure": "Karachi, Lahore or Islamabad",
+    "location": "Skardu",
+    "highlights": [
+      "Direct flights"
+    ]
+  },
+  {
+    "code": "057",
+    "title": "Skardu & Naran",
+    "duration": "9 days / 8 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "058",
+    "title": "Skardu, Naran, Deosai & Shigar",
+    "duration": "10 days / 7 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "059",
+    "title": "Discover the North",
+    "duration": "11 days / 8 nights",
+    "departure": "Karachi",
+    "location": "Skardu, Naran, Basho, Deosai & Shigar",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "060",
+    "title": "Skardu, Fairy Meadows & Deosai",
+    "duration": "12 days / 9 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "061",
+    "title": "Skardu & Minimerg",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "062",
+    "title": "Kashmir and Bagh",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "063",
+    "title": "Kumrat Valley",
+    "duration": "3 days / 2 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "064",
+    "title": "Kumrat, Jahaz Banda & Katora Lake",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "065",
+    "title": "Chitral & Kalash",
+    "duration": "5 days / 4 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "066",
+    "title": "Chitral & Kumrat",
+    "duration": "7 days / 6 nights",
+    "departure": "Islamabad"
+  },
+  {
+    "code": "067",
+    "title": "Chitral & Kumrat",
+    "duration": "11 days / 8 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train"
+    ]
+  },
+  {
+    "code": "068",
+    "title": "Northern Pakistan",
+    "duration": "8 days / 7 nights",
+    "location": "Hunza, Skardu, Naran, Deosai & Shigar"
+  },
+  {
+    "code": "069",
+    "title": "Kashmir",
+    "duration": "9 days / 6 nights",
+    "departure": "Karachi",
+    "location": "Arang Kel & Taobat",
+    "highlights": [
+      "Bus or train",
+      "Scenic sightseeing",
+      "Guided tour"
+    ]
+  },
+  {
+    "code": "070",
+    "title": "Chitral & Kumrat",
+    "duration": "10 days / 7 nights",
+    "departure": "Karachi",
+    "highlights": [
+      "Bus or train",
+      "Hotel accommodation",
+      "Breakfast and dinner"
+    ]
+  }
+]
