@@ -11,8 +11,7 @@ import {
 import { JourneyMarquee, JourneyParticles } from "@/components/journey-motion";
 import { siteConfig } from "@/lib/site";
 import { LatestPosts } from "@/components/blog/latest-posts";
-import { HajjPosterBanner } from "@/components/hajj-poster-banner";
-import { UmrahPosterBanner } from "@/components/umrah-poster-banner";
+import { UpcomingDepartures } from "@/components/upcoming-departures";
 import { HajjTrainingPosters } from "@/components/hajj-training-posters";
 import { SacredGallery } from "@/components/sacred-gallery";
 import {
@@ -140,11 +139,8 @@ export function JourneyHome() {
         <div data-home-section="trust">
           <TrustBand />
         </div>
-        <div data-home-section="hajj-posters">
-          <HajjPosterBanner />
-        </div>
-        <div data-home-section="umrah-poster">
-          <UmrahPosterBanner />
+        <div data-home-section="upcoming-departures">
+          <UpcomingDepartures />
         </div>
         <div data-home-section="planning-concerns">
           <ProblemSection />

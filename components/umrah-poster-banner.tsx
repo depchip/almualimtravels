@@ -4,6 +4,17 @@ import Link from "next/link";
 import { AnimatedSection } from "@/components/animated-section";
 import { SectionHeading } from "@/components/ui/section-heading";
 
+export const featuredUmrah = {
+  title: "December 2026 Umrah Package",
+  category: "Umrah",
+  duration: "21 days",
+  description: "21-day Umrah journey with Muallim guidance, departing 19 December 2026 via Saudia. Multiple packages available.",
+  price: "From Rs. 258,500",
+  poster: "/UmrahPkgDec.jpeg",
+  alt: "December 2026 Umrah Package - 21 Days starting from Rs. 258,500",
+  href: "/umrah-packages",
+};
+
 type UmrahPosterBannerProps = {
   eyebrow?: string;
   title?: string;
@@ -13,9 +24,9 @@ type UmrahPosterBannerProps = {
 
 export function UmrahPosterBanner({
   eyebrow = "Upcoming Departure",
-  title = "December 2026 Umrah Package",
-  description = "21-day Umrah journey with Muallim guidance, departing 19 December 2026 via Saudia. Multiple packages available.",
-  href = "/umrah-packages",
+  title = featuredUmrah.title,
+  description = featuredUmrah.description,
+  href = featuredUmrah.href,
 }: UmrahPosterBannerProps) {
   return (
     <section className="section-shell section-space">
@@ -24,8 +35,8 @@ export function UmrahPosterBanner({
         <AnimatedSection>
           <Link href={href} className="group block overflow-hidden rounded-2xl shadow-lg transition-shadow hover:shadow-2xl">
             <Image
-              src="/UmrahPkgDec.jpeg"
-              alt="December 2026 Umrah Package - 21 Days starting from Rs. 258,500"
+              src={featuredUmrah.poster}
+              alt={featuredUmrah.alt}
               width={800}
               height={1000}
               className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
