@@ -427,3 +427,35 @@
     display: none;
   }
 }
+
+/* Fine-pointer tilt and progressive reading, as in the reference. */
+.journey-site :is([data-ui="package-card"], main .gold-ring:has(img)) {
+  transition:
+    rotate 0.12s ease-out,
+    border-color 0.4s,
+    box-shadow 0.4s,
+    translate 0.5s var(--journey-ease);
+}
+.journey-preserved-introduction {
+  view-timeline: --journey-reading;
+}
+@keyframes journey-word-light {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .journey-reading-word {
+      animation: journey-word-light linear both;
+      animation-timeline: --journey-reading;
+      animation-range: entry var(--word-start) entry var(--word-end);
+    }
+  }
+}
+.journey-site[data-motion-paused="true"] .journey-reading-word {
+  animation: none;
+}

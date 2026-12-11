@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check } from "lucide-react";
@@ -128,9 +129,22 @@ export function JourneyHome() {
       >
         <div className="journey-preserved-introduction">
           <p>
-            AlMuallim Travels helps pilgrims, families, and travelers book with
-            confidence through scholar-led support, practical preparation, and
-            carefully managed journeys from start to finish.
+            {"AlMuallim Travels helps pilgrims, families, and travelers book with confidence through scholar-led support, practical preparation, and carefully managed journeys from start to finish."
+              .split(" ")
+              .map((word, index, words) => (
+                <span
+                  key={index}
+                  className="journey-reading-word"
+                  style={
+                    {
+                      "--word-start": `${(index / words.length) * 75}%`,
+                      "--word-end": `${((index + 1) / words.length) * 75 + 25}%`,
+                    } as CSSProperties
+                  }
+                >
+                  {word}{" "}
+                </span>
+              ))}
           </p>
           <p>
             Speak with us about Hajj, Umrah, domestic tours, international

@@ -18,6 +18,7 @@ import {
 import testimonials from "@/data/testimonials.json";
 import videos from "@/data/videos.json";
 
+import { JourneyCount } from "@/components/journey-motion";
 import { AnimatedSection } from "@/components/animated-section";
 import { GoogleReviewCard } from "@/components/google-review-card";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -343,13 +344,13 @@ export function GoogleReviewsSection() {
           rel="noreferrer"
           className="block rounded-[2rem] border border-primary/10 bg-white/80 px-6 py-5 shadow-sm transition-shadow hover:shadow-md"
         >
-          <p className="font-display text-5xl font-semibold text-foreground">{siteConfig.googleRating.score.toFixed(1)}</p>
+          <p className="font-display text-5xl font-semibold text-foreground"><JourneyCount value={siteConfig.googleRating.score} decimals={1} /></p>
           <div className="mt-2 flex gap-1">
             {Array.from({ length: 5 }).map((_, index) => (
               <Sparkles key={index} className="h-4 w-4 fill-accent text-accent" />
             ))}
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">{siteConfig.googleRating.totalReviews} Google Reviews</p>
+          <p className="mt-3 text-sm text-muted-foreground"><JourneyCount value={siteConfig.googleRating.totalReviews} /> Google Reviews</p>
         </a>
       </div>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

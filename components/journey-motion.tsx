@@ -64,6 +64,11 @@ export function JourneyMotion() {
       }
       const fine = matchMedia("(hover: hover) and (pointer: fine)");
       let frame = 0;
+      let tilted: HTMLElement | null = null;
+      const resetTilt = () => {
+        if (tilted) tilted.style.rotate = "0deg";
+        tilted = null;
+      };
       const pointer = (event: PointerEvent) => {
         if (!fine.matches || !ring.current) return;
         cancelAnimationFrame(frame);
@@ -76,10 +81,22 @@ export function JourneyMotion() {
               "a,button,input,select,textarea,summary",
             ),
           );
+          const card = (event.target as Element)?.closest<HTMLElement>(
+            '[data-ui="package-card"], main .gold-ring:has(img)',
+          );
+          if (card !== tilted) resetTilt();
+          if (card) {
+            tilted = card;
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            card.style.rotate = `${-y} ${x || 0.001} 0 ${Math.hypot(x, y) * 5}deg`;
+          }
         });
       };
       const leave = () => {
         if (ring.current) ring.current.dataset.visible = "false";
+        resetTilt();
       };
       const updateProgress = () => {
         const height = document.documentElement.scrollHeight - innerHeight;
@@ -182,5 +199,73 @@ export function JourneyParticles() {
         />
       ))}
     </div>
+  );
+}
+
+/** Count only real figures from siteConfig, once when they become visible. */
+export function JourneyCount({
+  value,
+  decimals = 0,
+}: {
+  value: number;
+  decimals?: number;
+}) {
+  const node = useRef<HTMLSpanElement>(null);
+  const [display, setDisplay] = useState(value.toFixed(decimals));
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const site = document.querySelector(".journey-site");
+    let frame = 0;
+    let observer: IntersectionObserver | undefined;
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      setDisplay(value.toFixed(decimals));
+    };
+    const preferenceChanged = () => {
+      if (
+        media.matches ||
+        site?.getAttribute("data-motion-paused") === "true"
+      ) {
+        observer?.disconnect();
+        finish();
+      }
+    };
+    if (!media.matches && site?.getAttribute("data-motion-paused") !== "true") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer?.disconnect();
+          const start = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.min(1, (now - start) / 1800);
+            setDisplay(
+              (value * (1 - Math.pow(1 - progress, 3))).toFixed(decimals),
+            );
+            if (progress < 1) frame = requestAnimationFrame(tick);
+          };
+          frame = requestAnimationFrame(tick);
+        },
+        { threshold: 0.5 },
+      );
+      if (node.current) observer.observe(node.current);
+    }
+    const preferences = new MutationObserver(preferenceChanged);
+    if (site)
+      preferences.observe(site, {
+        attributes: true,
+        attributeFilter: ["data-motion-paused"],
+      });
+    media.addEventListener("change", preferenceChanged);
+    return () => {
+      observer?.disconnect();
+      preferences.disconnect();
+      cancelAnimationFrame(frame);
+      media.removeEventListener("change", preferenceChanged);
+    };
+  }, [value, decimals]);
+  return (
+    <span ref={node} aria-label={value.toFixed(decimals)}>
+      {display}
+    </span>
   );
 }
