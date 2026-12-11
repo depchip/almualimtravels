@@ -1,3 +1,4 @@
+import { DomesticPackageCatalog } from "@/components/domestic-package-catalog";
 import { PackageGrid } from "@/components/page-grid";
 import { InquiryCTA } from "@/components/site-sections";
 import { PageHero } from "@/components/ui/page-hero";
@@ -28,9 +29,17 @@ export default function PakistanToursPage() {
           title="Explore our domestic tour packages"
           description="From northern landscapes to custom seasonal departures, our itineraries are designed around comfort, scenery, and responsible coordination."
         />
+        <a href="#package-catalog" className="mt-5 inline-flex font-semibold text-primary underline underline-offset-4">Browse all 70 package posters</a>
         <div className="mt-12">
           <PackageGrid type="Domestic Tour" />
         </div>
+      </section>
+      <section id="package-catalog" className="section-shell section-space scroll-mt-28">
+        <SectionHeading
+          title="Pakistan tour package posters"
+          description="Browse PT 001–070 and open any poster for the full itinerary and package information. Contact us to confirm current dates and availability."
+        />
+        <DomesticPackageCatalog />
       </section>
       <section className="section-shell section-space">
         <SectionHeading
