@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, SendHorizonal } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -16,7 +16,14 @@ const inquirySchema = z.object({
   name: z.string().min(2, "Please enter your name."),
   phone: z.string().min(7, "Please enter a valid phone number."),
   email: z.string().email("Please enter a valid email address."),
-  serviceType: z.enum(["Hajj", "Umrah", "Tour", "Training"]),
+  serviceType: z.enum([
+    "Hajj",
+    "Umrah",
+    "Tour",
+    "Training",
+    "Ticketing",
+    "Visa",
+  ]),
   days: z.string().optional(),
   departureCity: z.string().optional(),
   message: z.string().min(10, "Please share a few details about your inquiry."),
@@ -29,6 +36,7 @@ export function InquiryForm() {
 
   const {
     register,
+    setValue,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -38,6 +46,12 @@ export function InquiryForm() {
       serviceType: "Umrah",
     },
   });
+
+  useEffect(() => {
+    const service = new URLSearchParams(window.location.search).get("service");
+    if (service === "Ticketing" || service === "Visa")
+      setValue("serviceType", service);
+  }, [setValue]);
 
   const onSubmit = async (values: InquiryValues) => {
     setStatus("idle");
@@ -63,19 +77,45 @@ export function InquiryForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="mesh-panel gold-ring rounded-[2rem] p-6 sm:p-8">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="mesh-panel gold-ring rounded-[2rem] p-6 sm:p-8"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <Input aria-label="Your full name" autoComplete="name" placeholder="Your full name" {...register("name")} />
-          {errors.name ? <p className="mt-2 text-sm text-red-600">{errors.name.message}</p> : null}
+          <Input
+            aria-label="Your full name"
+            autoComplete="name"
+            placeholder="Your full name"
+            {...register("name")}
+          />
+          {errors.name ? (
+            <p className="mt-2 text-sm text-red-600">{errors.name.message}</p>
+          ) : null}
         </div>
         <div>
-          <Input aria-label="Phone number" type="tel" autoComplete="tel" placeholder="Phone number" {...register("phone")} />
-          {errors.phone ? <p className="mt-2 text-sm text-red-600">{errors.phone.message}</p> : null}
+          <Input
+            aria-label="Phone number"
+            type="tel"
+            autoComplete="tel"
+            placeholder="Phone number"
+            {...register("phone")}
+          />
+          {errors.phone ? (
+            <p className="mt-2 text-sm text-red-600">{errors.phone.message}</p>
+          ) : null}
         </div>
         <div>
-          <Input aria-label="Email address" autoComplete="email" type="email" placeholder="Email address" {...register("email")} />
-          {errors.email ? <p className="mt-2 text-sm text-red-600">{errors.email.message}</p> : null}
+          <Input
+            aria-label="Email address"
+            autoComplete="email"
+            type="email"
+            placeholder="Email address"
+            {...register("email")}
+          />
+          {errors.email ? (
+            <p className="mt-2 text-sm text-red-600">{errors.email.message}</p>
+          ) : null}
         </div>
         <div>
           <Select aria-label="Service type" {...register("serviceType")}>
@@ -83,27 +123,66 @@ export function InquiryForm() {
             <option value="Umrah">Umrah</option>
             <option value="Tour">Tour</option>
             <option value="Training">Training</option>
+            <option value="Ticketing">Airline Ticketing</option>
+            <option value="Visa">Worldwide Visa Services</option>
           </Select>
-          {errors.serviceType ? <p className="mt-2 text-sm text-red-600">{errors.serviceType.message}</p> : null}
+          {errors.serviceType ? (
+            <p className="mt-2 text-sm text-red-600">
+              {errors.serviceType.message}
+            </p>
+          ) : null}
         </div>
         <div>
-          <Input aria-label="Number of days" type="number" min={1} placeholder="Number of days" {...register("days")} />
+          <Input
+            aria-label="Number of days"
+            type="number"
+            min={1}
+            placeholder="Number of days"
+            {...register("days")}
+          />
         </div>
         <div>
-          <Input aria-label="Departure city" placeholder="Departure city" {...register("departureCity")} />
+          <Input
+            aria-label="Departure city"
+            placeholder="Departure city"
+            {...register("departureCity")}
+          />
         </div>
       </div>
       <div className="mt-5">
-        <Textarea aria-label="Your travel plans" placeholder="Tell us what you are planning and how we can help." {...register("message")} />
-        {errors.message ? <p className="mt-2 text-sm text-red-600">{errors.message.message}</p> : null}
+        <Textarea
+          aria-label="Your travel plans"
+          placeholder="Tell us what you are planning and how we can help."
+          {...register("message")}
+        />
+        {errors.message ? (
+          <p className="mt-2 text-sm text-red-600">{errors.message.message}</p>
+        ) : null}
       </div>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
-          {isSubmitting ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> : <SendHorizonal className="mr-2 h-4 w-4" />}
+        <Button
+          type="submit"
+          size="lg"
+          disabled={isSubmitting}
+          className="w-full sm:w-auto"
+        >
+          {isSubmitting ? (
+            <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <SendHorizonal className="mr-2 h-4 w-4" />
+          )}
           Send Inquiry
         </Button>
-        {status === "success" ? <p className="text-sm text-primary">Your inquiry has been sent successfully.</p> : null}
-        {status === "error" ? <p className="text-sm text-red-600">Something went wrong. Please try again.</p> : null}
+        {status === "success" ? (
+          <p className="text-sm text-primary">
+            Your inquiry has been sent successfully.
+          </p>
+        ) : null}
+        {status === "error" ? (
+          <p className="text-sm text-red-600">
+            Something went wrong. Please try again.
+          </p>
+        ) : null}
       </div>
     </form>
   );

@@ -1,8 +1,13 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { JourneyFeatureSlider } from "@/components/journey-feature-slider";
+import { ArrowDown, Check } from "lucide-react";
+import {
+  JourneyFeatureSlider,
+  JourneyHero,
+  JourneyHeroBackground,
+  JourneyHeroTags,
+  JourneyHeroEyebrow,
+  JourneyHeroDetails,
+} from "@/components/journey-feature-slider";
 import { JourneyMarquee, JourneyParticles } from "@/components/journey-motion";
 import { siteConfig } from "@/lib/site";
 import { LatestPosts } from "@/components/blog/latest-posts";
@@ -34,25 +39,8 @@ const trustPoints = [
 export function JourneyHome() {
   return (
     <div className="journey-home journey-content-restored">
-      <section
-        className="journey-hero journey-original-hero"
-        aria-labelledby="journey-title"
-      >
-        <picture className="journey-hero-picture">
-          <source
-            srcSet="/assets/media/images/makkah/makkah-hero.webp"
-            type="image/webp"
-          />
-          <Image
-            src={siteConfig.assets.media.makkahImages[3]}
-            alt="Makkah view"
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="100vw"
-            className="journey-hero-image"
-          />
-        </picture>
+      <JourneyHero>
+        <JourneyHeroBackground />
         <div className="journey-hero-shade" />
         <JourneyParticles />
         <div className="journey-hero-top">
@@ -60,15 +48,11 @@ export function JourneyHome() {
             <span className="journey-status" /> YOUR JOURNEY. OUR
             RESPONSIBILITY.
           </span>
-          <div className="journey-tags">
-            <span>Scholar-led guidance</span>
-            <span>Thoughtfully planned</span>
-            <span>Family-ready journeys</span>
-          </div>
+          <JourneyHeroTags />
         </div>
         <div className="journey-hero-bottom">
           <div className="journey-hero-copy">
-            <p className="journey-eyebrow">Sacred Travel, Guided Properly</p>
+            <JourneyHeroEyebrow />
             <h1 id="journey-title">
               <span className="journey-headline-first">
                 <span
@@ -99,19 +83,7 @@ export function JourneyHome() {
                 </span>
               </span>
             </h1>
-            <p className="journey-preserved-hero-title">
-              Plan your Hajj, Umrah, or tour with clarity, trust, and real
-              guidance.
-            </p>
-            <div className="journey-actions">
-              <Link href="/contact" className="journey-button">
-                Book Your Consultation{" "}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-              <Link href="/umrah-with-guidance" className="journey-text-link">
-                See Guided Umrah <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
+            <JourneyHeroDetails />
           </div>
           <JourneyFeatureSlider />
         </div>
@@ -121,7 +93,7 @@ export function JourneyHome() {
           </a>
           <span>BASED IN KARACHI. TRAVELING WITH PURPOSE.</span>
         </div>
-      </section>
+      </JourneyHero>
       <JourneyMarquee />
       <section
         className="journey-wrap journey-original-promises"
