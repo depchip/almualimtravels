@@ -18,9 +18,9 @@ const slides = [
     title: "Makkah",
     eyebrow: "Sacred Travel, Guided Properly",
     image: siteConfig.assets.media.makkahImages[3],
-    webp: "/assets/media/images/makkah/makkah-hero.webp",
-    card: "/assets/media/images/makkah/makkah-hero.webp",
-    alt: "Pilgrims surrounding the Kaaba in Makkah",
+    webp: "/assets/media/images/makkah/makkah-dawn.webp",
+    card: "/assets/media/images/makkah/makkah-dawn-card.webp",
+    alt: "The Kaaba and the illuminated Grand Mosque after dawn prayer",
     description:
       "Plan your Hajj, Umrah, or tour with clarity, trust, and real guidance.",
     cardTitle: "Makkah — For Pilgrims and Families",

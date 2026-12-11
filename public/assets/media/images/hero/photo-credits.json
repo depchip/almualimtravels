@@ -38,5 +38,15 @@
       1200,
       1600
     ]
+  },
+  {
+    "file": "../makkah/makkah-dawn.webp",
+    "author": "Izuddin Helmi Adnan",
+    "source": "https://unsplash.com/photos/kaaba-praying-ground-JFirQekVo3U",
+    "license": "Unsplash",
+    "size": [
+      2200,
+      1350
+    ]
   }
 ]
