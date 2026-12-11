@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 /** Decorative motion is optional; server-rendered content is always readable. */
 export function JourneyMotion() {
   const path = usePathname();
-  const ring = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,17 +60,9 @@ export function JourneyMotion() {
         tilted = null;
       };
       const pointer = (event: PointerEvent) => {
-        if (!fine.matches || !ring.current) return;
+        if (!fine.matches) return;
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          if (!ring.current) return;
-          ring.current.style.transform = `translate3d(${event.clientX - 20}px, ${event.clientY - 20}px, 0)`;
-          ring.current.dataset.visible = "true";
-          ring.current.dataset.active = String(
-            !!(event.target as Element)?.closest(
-              "a,button,input,select,textarea,summary",
-            ),
-          );
           const surface = (event.target as Element)?.closest<HTMLElement>(
             "[data-motion-tilt-surface]",
           );
@@ -95,10 +86,6 @@ export function JourneyMotion() {
           }
         });
       };
-      const leave = () => {
-        if (ring.current) ring.current.dataset.visible = "false";
-        resetTilt();
-      };
       const updateProgress = () => {
         const height = document.documentElement.scrollHeight - innerHeight;
         if (progress.current)
@@ -111,20 +98,20 @@ export function JourneyMotion() {
         window.addEventListener("resize", updateProgress);
       }
       document.addEventListener("pointermove", pointer, { passive: true });
-      document.addEventListener("pointerleave", leave);
+      document.addEventListener("pointerleave", resetTilt);
       window.addEventListener("scroll", resetTilt, { passive: true });
-      window.addEventListener("blur", leave);
+      window.addEventListener("blur", resetTilt);
       cleanup = () => {
         observer?.disconnect();
         cancelAnimationFrame(frame);
         document.removeEventListener("pointermove", pointer);
-        document.removeEventListener("pointerleave", leave);
+        document.removeEventListener("pointerleave", resetTilt);
         window.removeEventListener("scroll", resetTilt);
-        window.removeEventListener("blur", leave);
+        window.removeEventListener("blur", resetTilt);
         window.removeEventListener("scroll", updateProgress);
         window.removeEventListener("resize", updateProgress);
         targets.forEach((el) => el.classList.remove("journey-reveal-pending"));
-        leave();
+        resetTilt();
       };
     };
     setup();
@@ -142,7 +129,6 @@ export function JourneyMotion() {
         className="journey-scroll-progress"
         aria-hidden="true"
       />
-      <div ref={ring} className="journey-cursor-ring" aria-hidden="true" />
     </>
   );
 }
