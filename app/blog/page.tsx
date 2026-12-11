@@ -20,7 +20,7 @@ export default async function BlogPage() {
         title="Guides and updates for your sacred journeys"
         description="Practical Hajj and Umrah guidance, packing and travel tips, and news from our tours across Pakistan and abroad."
       />
-      <section className="journey-blog-frame section-shell section-space">
+      <section className="section-shell section-space">
         <BlogList initialPosts={posts} builtSlugs={posts.map((post) => post.slug)} />
       </section>
     </>
