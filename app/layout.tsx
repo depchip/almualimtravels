@@ -13,6 +13,7 @@ import { buildMetadata, organizationSchema, personSchema } from "@/lib/seo";
 import "./globals.css";
 import "./journey.css";
 import "./brand-theme.css";
+import "./journey-motion.css";
 
 const displayFont = localFont({
   src: "./fonts/cormorant-garamond-latin.woff2",

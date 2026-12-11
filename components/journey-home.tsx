@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { JourneyFeatureSlider } from "@/components/journey-feature-slider";
+import { JourneyMarquee, JourneyParticles } from "@/components/journey-motion";
 import { siteConfig } from "@/lib/site";
 import { LatestPosts } from "@/components/blog/latest-posts";
 import { HajjPosterBanner } from "@/components/hajj-poster-banner";
@@ -51,6 +53,7 @@ export function JourneyHome() {
           />
         </picture>
         <div className="journey-hero-shade" />
+        <JourneyParticles />
         <div className="journey-hero-top">
           <span className="journey-kicker">
             <span className="journey-status" /> YOUR JOURNEY. OUR
@@ -66,9 +69,33 @@ export function JourneyHome() {
           <div className="journey-hero-copy">
             <p className="journey-eyebrow">Sacred Travel, Guided Properly</p>
             <h1 id="journey-title">
-              <span className="journey-headline-first">Your Journey.</span>
+              <span className="journey-headline-first">
+                <span
+                  className="journey-word"
+                  style={{ animationDelay: "0.35s" }}
+                >
+                  Your
+                </span>{" "}
+                <span
+                  className="journey-word"
+                  style={{ animationDelay: "0.47s" }}
+                >
+                  Journey.
+                </span>
+              </span>
               <span className="journey-headline-accent">
-                Our Responsibility.
+                <span
+                  className="journey-word"
+                  style={{ animationDelay: "0.65s" }}
+                >
+                  Our
+                </span>{" "}
+                <span
+                  className="journey-word"
+                  style={{ animationDelay: "0.77s" }}
+                >
+                  Responsibility.
+                </span>
               </span>
             </h1>
             <p className="journey-preserved-hero-title">
@@ -85,40 +112,7 @@ export function JourneyHome() {
               </Link>
             </div>
           </div>
-          <div className="journey-feature journey-original-family">
-            <div className="journey-feature-image">
-              <picture>
-                <source
-                  srcSet="/assets/media/images/madinah/madinah-journey.webp"
-                  type="image/webp"
-                />
-                <Image
-                  src={siteConfig.assets.media.madinahImages[3]}
-                  fill
-                  sizes="(max-width: 650px) 285px, 320px"
-                  alt="Madinah view"
-                  loading="eager"
-                />
-              </picture>
-            </div>
-            <div className="journey-feature-body">
-              <div>
-                <h2>For Pilgrims and Families</h2>
-                <p>
-                  Book with a team that helps you prepare before you travel, not
-                  just after you pay.
-                </p>
-              </div>
-              <Link
-                href="/about"
-                className="journey-circle"
-                aria-label="Learn about AlMuallim Travels"
-              >
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
-            <span className="journey-feature-line" />
-          </div>
+          <JourneyFeatureSlider />
         </div>
         <div className="journey-hero-foot">
           <a href="#journeys">
@@ -127,6 +121,7 @@ export function JourneyHome() {
           <span>BASED IN KARACHI. TRAVELING WITH PURPOSE.</span>
         </div>
       </section>
+      <JourneyMarquee />
       <section
         className="journey-wrap journey-original-promises"
         aria-labelledby="journey-promises-title"
