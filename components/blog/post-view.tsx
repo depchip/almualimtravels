@@ -91,6 +91,7 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
               href={siteConfig.social.whatsapp}
+              data-ui="whatsapp-action"
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-semibold text-white hover:bg-[#1fb658]"

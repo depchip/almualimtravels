@@ -387,7 +387,32 @@ body:has(.journey-site) {
   border: 1px solid #3b6192;
 }
 .journey-site .post-content {
-  color: #d4dce7;
+  --tw-prose-body: #d4dce7;
+  --tw-prose-headings: #f6f7fa;
+  --tw-prose-lead: #bdcbe0;
+  --tw-prose-links: var(--brand-blue-text);
+  --tw-prose-bold: #f6f7fa;
+  --tw-prose-counters: var(--brand-blue-text);
+  --tw-prose-bullets: var(--brand-yellow);
+  --tw-prose-hr: #365985;
+  --tw-prose-quotes: #dce7f5;
+  --tw-prose-quote-borders: var(--brand-yellow);
+  --tw-prose-captions: #a4b5cc;
+  --tw-prose-code: var(--brand-yellow);
+  --tw-prose-pre-code: #d4dce7;
+  --tw-prose-pre-bg: #0b1421;
+  --tw-prose-th-borders: #5477a3;
+  --tw-prose-td-borders: #36506f;
+  color: var(--tw-prose-body);
+}
+.journey-site [data-ui="whatsapp-action"] {
+  background: var(--brand-blue-solid);
+  color: #fff;
+  border: 1px solid var(--brand-blue);
+}
+.journey-site [data-ui="whatsapp-action"]:hover {
+  background: #0e4fac;
+  color: #fff;
 }
 .journey-site .post-content a {
   color: var(--brand-blue-text);
