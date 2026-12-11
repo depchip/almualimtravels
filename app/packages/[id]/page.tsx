@@ -79,6 +79,12 @@ export default async function PackageDetailPage({ params }: { params: Promise<{ 
                     Book This Package
                   </Button>
                 </Link>
+                {pkg.posterImage && (
+                  <a href={pkg.posterImage} target="_blank" rel="noreferrer"
+                     className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-[#83b6ff] hover:underline">
+                    View full package poster <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

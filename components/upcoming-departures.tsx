@@ -14,10 +14,12 @@ export function UpcomingDepartures() {
       description: pkg.subtitle,
       price: pkg.price,
       poster: pkg.posterImage,
-      alt: `${pkg.title} poster`,
+      cover: pkg.id === "hajj-fixed-aziziya"
+        ? "/assets/media/images/makkah/makkah-dawn.webp"
+        : "/assets/media/images/makkah/makkah-1.jpg",
       href: `/packages/${pkg.id}`,
     }] : []),
-    featuredUmrah,
+    { ...featuredUmrah, cover: "/assets/media/images/madinah/madinah-journey.webp" },
   ];
 
   return (
@@ -29,15 +31,19 @@ export function UpcomingDepartures() {
       <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {packages.map((pkg) => (
           <article key={pkg.href} className="flex flex-col overflow-hidden rounded-3xl border border-[#263850] bg-[#101823]">
-            <a href={pkg.poster} target="_blank" rel="noreferrer"
-               aria-label={`View full poster for ${pkg.title} (opens in a new tab)`}
-               className="group relative grid h-64 place-items-center bg-[#0b111b] p-3 focus-visible:outline-offset-[-4px]">
-              <Image src={pkg.poster} alt={pkg.alt} width={800} height={1000}
-                     className="h-full min-h-0 max-h-56 w-auto max-w-full rounded-lg object-contain" />
-              <span aria-hidden="true" className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-[#0b111b] px-3 py-2 text-xs font-semibold text-white group-hover:text-yellow-300">
-                <Maximize2 size={14} /> Full poster
-              </span>
-            </a>
+            <div className="relative h-56 bg-[#0b111b]">
+              <Link href={pkg.href} aria-label={`Open ${pkg.title}`}
+                    className="absolute inset-0 focus-visible:outline-offset-[-4px]">
+                <Image src={pkg.cover} alt="" fill
+                       sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+                       className="object-cover" />
+              </Link>
+              <a href={pkg.poster} target="_blank" rel="noreferrer"
+                 aria-label={`Full poster for ${pkg.title} (opens in a new tab)`}
+                 className="absolute bottom-3 right-3 flex min-h-10 items-center gap-2 rounded-full bg-[#0b111b] px-3 text-xs font-semibold text-white hover:text-yellow-300">
+                <Maximize2 size={14} aria-hidden="true" /> Full poster
+              </a>
+            </div>
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#83b6ff]">{pkg.category} · {pkg.duration}</p>
               <h3 className="mt-2 text-xl font-bold text-white">{pkg.title}</h3>

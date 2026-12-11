@@ -35,7 +35,6 @@ export default function UmrahPackagesPage() {
       </section>
       <UmrahPosterBanner
         eyebrow="Official Poster"
-        title="See the official September 2026 Umrah poster"
         description="Review the printed poster for full pricing tiers and travel details, then reach out to book your seat."
         href="/contact"
       />
