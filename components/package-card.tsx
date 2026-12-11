@@ -35,7 +35,7 @@ export function PackageCard({ pkg }: { pkg: TravelPackage }) {
   const isSacredPackage = pkg.theme === "Hajj" || pkg.theme === "Umrah";
 
   return (
-    <div className="mesh-panel gold-ring flex h-full flex-col overflow-hidden rounded-[2rem] border border-primary/10">
+    <div data-ui="package-card" className="mesh-panel gold-ring flex h-full flex-col overflow-hidden rounded-[2rem] border border-primary/10">
       <div className={`relative aspect-[5/3] ${isSacredPackage ? "p-0" : `bg-gradient-to-br ${themeStyles[pkg.theme]} p-6`}`}>
         {packageImage ? (
           <>

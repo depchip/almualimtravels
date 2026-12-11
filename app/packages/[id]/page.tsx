@@ -49,8 +49,8 @@ export default async function PackageDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <section className="section-shell pt-28 sm:pt-32">
-        <div className={`overflow-hidden rounded-[2rem] bg-gradient-to-br ${heroThemes[pkg.theme]} p-6 sm:p-8`}>
+      <section className="journey-package-detail-hero section-shell pt-28 sm:pt-32">
+        <div className={`journey-package-hero-panel overflow-hidden rounded-[2rem] bg-gradient-to-br ${heroThemes[pkg.theme]} p-6 sm:p-8`}>
           <Link href={pkg.route} className="inline-flex items-center gap-2 text-sm font-medium text-white/90">
             <ArrowLeft className="h-4 w-4" />
             Back to {pkg.type}
@@ -65,7 +65,7 @@ export default async function PackageDetailPage({ params }: { params: Promise<{ 
                 {pkg.description}
               </p>
             </div>
-            <div className="rounded-[1.75rem] bg-white/85 p-6 text-foreground shadow-xl backdrop-blur">
+            <div className="journey-package-overview rounded-[1.75rem] bg-white/85 p-6 text-foreground shadow-xl backdrop-blur">
               <p className="text-sm font-semibold uppercase tracking-[0.26em] text-primary/70">Package Overview</p>
               <p className="mt-4 font-display text-3xl font-semibold">{pkg.price}</p>
               <div className="mt-5 space-y-3 text-sm text-muted-foreground">

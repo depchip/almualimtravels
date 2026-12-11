@@ -25,10 +25,18 @@ export function JourneyNav() {
   const [umrahOpen, setUmrahOpen] = useState(false);
   const [wide, setWide] = useState(false);
   const [nativePopover, setNativePopover] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const submenu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const floating = wide && nativePopover;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1251px)");
@@ -76,7 +84,11 @@ export function JourneyNav() {
   }
 
   return (
-    <header className="journey-header">
+    <header
+      className="journey-header"
+      data-scrolled={scrolled}
+      data-home={pathname === "/"}
+    >
       <div className="journey-nav">
         <Link href="/" className="journey-brand" onClick={closeNavigation}>
           <span className="journey-logo">

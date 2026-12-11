@@ -35,14 +35,21 @@ export function JourneyHome() {
         className="journey-hero journey-original-hero"
         aria-labelledby="journey-title"
       >
-        <Image
-          src={siteConfig.assets.media.makkahImages[3]}
-          alt="Makkah view"
-          fill
-          priority
-          sizes="100vw"
-          className="journey-hero-image"
-        />
+        <picture className="journey-hero-picture">
+          <source
+            srcSet="/assets/media/images/makkah/makkah-hero.webp"
+            type="image/webp"
+          />
+          <Image
+            src={siteConfig.assets.media.makkahImages[3]}
+            alt="Makkah view"
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="100vw"
+            className="journey-hero-image"
+          />
+        </picture>
         <div className="journey-hero-shade" />
         <div className="journey-hero-top">
           <span className="journey-kicker">
@@ -59,13 +66,14 @@ export function JourneyHome() {
           <div className="journey-hero-copy">
             <p className="journey-eyebrow">Sacred Travel, Guided Properly</p>
             <h1 id="journey-title">
-              Plan your Hajj, Umrah, or tour with{" "}
-              <span>clarity, trust, and real guidance.</span>
+              <span className="journey-headline-first">Your Journey.</span>
+              <span className="journey-headline-accent">
+                Our Responsibility.
+              </span>
             </h1>
-            <p>
-              AlMuallim Travels helps pilgrims, families, and travelers book
-              with confidence through scholar-led support, practical
-              preparation, and carefully managed journeys from start to finish.
+            <p className="journey-preserved-hero-title">
+              Plan your Hajj, Umrah, or tour with clarity, trust, and real
+              guidance.
             </p>
             <div className="journey-actions">
               <Link href="/contact" className="journey-button">
@@ -76,19 +84,22 @@ export function JourneyHome() {
                 See Guided Umrah <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>
-            <p className="journey-original-hero-note">
-              Speak with us about Hajj, Umrah, domestic tours, international
-              tours, or training sessions.
-            </p>
           </div>
           <div className="journey-feature journey-original-family">
             <div className="journey-feature-image">
-              <Image
-                src={siteConfig.assets.media.madinahImages[3]}
-                fill
-                sizes="(max-width: 650px) 285px, 320px"
-                alt="Madinah view"
-              />
+              <picture>
+                <source
+                  srcSet="/assets/media/images/madinah/madinah-journey.webp"
+                  type="image/webp"
+                />
+                <Image
+                  src={siteConfig.assets.media.madinahImages[3]}
+                  fill
+                  sizes="(max-width: 650px) 285px, 320px"
+                  alt="Madinah view"
+                  loading="eager"
+                />
+              </picture>
             </div>
             <div className="journey-feature-body">
               <div>
@@ -98,6 +109,13 @@ export function JourneyHome() {
                   just after you pay.
                 </p>
               </div>
+              <Link
+                href="/about"
+                className="journey-circle"
+                aria-label="Learn about AlMuallim Travels"
+              >
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
             </div>
             <span className="journey-feature-line" />
           </div>
@@ -113,15 +131,28 @@ export function JourneyHome() {
         className="journey-wrap journey-original-promises"
         aria-labelledby="journey-promises-title"
       >
-        <h2 id="journey-promises-title">What You Get</h2>
-        <ul>
-          {trustPoints.map((point) => (
-            <li key={point}>
-              <Check size={18} aria-hidden="true" />
-              {point}
-            </li>
-          ))}
-        </ul>
+        <div className="journey-preserved-introduction">
+          <p>
+            AlMuallim Travels helps pilgrims, families, and travelers book with
+            confidence through scholar-led support, practical preparation, and
+            carefully managed journeys from start to finish.
+          </p>
+          <p>
+            Speak with us about Hajj, Umrah, domestic tours, international
+            tours, or training sessions.
+          </p>
+        </div>
+        <div>
+          <h2 id="journey-promises-title">What You Get</h2>
+          <ul>
+            {trustPoints.map((point) => (
+              <li key={point}>
+                <Check size={18} aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
       {/* Keep the complete original homepage content and its original data sources. */}
       <div className="journey-original-content">

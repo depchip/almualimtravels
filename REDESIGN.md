@@ -17,6 +17,7 @@ The default homepage now uses a photo-led black, blue, and yellow design inspire
 - `components/journey-nav.tsx`: desktop and mobile navigation.
 - `components/journey-shell.tsx`: scopes the public theme away from admin pages.
 - `app/journey.css`: responsive public theme, including reduced-motion support.
+- `app/brand-theme.css`: shared yellow/blue/black palette and the final reference-inspired treatment across public pages, package details, buttons, forms, cards, navigation, and footer.
 
 The previously empty `app/robots.ts` now exports a valid static robots route, allowing production builds to complete.
 
@@ -36,3 +37,9 @@ The homepage now retains the complete original section sequence, including the H
 The original Makkah and Madinah photo collections and Hajj training posters are also visible from the homepage. Public media, package data, and the content of the destination/detail pages remain unchanged. The prior template homepage source is preserved in `components/legacy/template-home-page.tsx.backup`.
 
 Before publication, compare the rendered homepage against a temporary render of `components/legacy/home-page.tsx`: every original text block, image/video source, and destination link must remain represented. Remove that temporary audit route before the production build.
+
+## Consistent yellow and blue theme
+
+The supplied NestWild reference guides the photo-led hero, two-line headline, left-aligned pills, translucent feature card, rounded actions, and restrained dark surfaces. AlMuallim's own photos and content remain the source of truth. The full original hero headline and introduction remain visible below the short brand headline and in the adjoining introduction.
+
+The public palette uses yellow (`#ffdb3b`) for primary actions and key labels, blue (`#2785ff`, with darker filled and lighter text variants) for supporting controls and details, and black/navy surfaces. Shared UI components expose styling hooks so every listing, package detail, article, contact form, and resource page follows the same palette. Fixed fallback text colors remain available in browsers without `contrast-color()`.
