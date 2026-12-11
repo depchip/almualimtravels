@@ -47,9 +47,8 @@ export function PackageCard({
   return (
     <div data-ui="package-card" className="mesh-panel gold-ring flex h-full flex-col overflow-hidden rounded-[2rem] border border-primary/10">
       {posterPreview ? (
-        <div className="relative aspect-[5/3] overflow-hidden">
+        <div className="relative aspect-[4/5] overflow-hidden">
           <Image src={posterPreview} alt="" fill unoptimized className="object-contain" />
-          <span className="absolute left-3 top-3 rounded-full px-3 py-1.5 text-xs font-semibold">{pkg.heroLabel}</span>
         </div>
       ) : (
         <div data-motion-tilt-surface className={`relative overflow-hidden aspect-[5/3] ${isSacredPackage ? "p-0" : `bg-gradient-to-br ${themeStyles[pkg.theme]} p-6`}`}>
@@ -87,6 +86,7 @@ export function PackageCard({
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
+            {posterPreview && <p className="mb-2 text-xs font-semibold tracking-wide text-[#83b6ff]">{pkg.heroLabel}</p>}
             <h3 className="font-display text-3xl font-semibold leading-tight">{pkg.title}</h3>
             {pkg.subtitle && <p className="mt-2 text-sm leading-6 text-muted-foreground">{pkg.subtitle}</p>}
           </div>
