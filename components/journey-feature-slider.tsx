@@ -56,7 +56,7 @@ const slides = [
   },
   {
     title: "Pakistan Tours",
-    desktopImage: "/assets/media/images/hero/hunza-karimabad-2k.webp",
+    desktopImage: "/assets/media/images/hero/hunza-karimabad-native.webp",
     headline: ["Explore", "Pakistan"],
     eyebrow: "Discover the Beauty of Pakistan",
     image: "/assets/media/images/hero/hunza-karimabad.webp",
