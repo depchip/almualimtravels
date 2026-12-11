@@ -106,7 +106,7 @@ export function PackageCard({ pkg }: { pkg: TravelPackage }) {
           ) : null}
         </div>
 
-        <div className="mt-8">
+        <div className="mt-auto pt-8" data-ui="package-card-actions">
           <Link href={packageHref} className="block">
             <Button size="lg" className="w-full rounded-xl">
               Book Now
