@@ -14,7 +14,7 @@ import { siteConfig } from "@/lib/site";
 import { LatestPosts } from "@/components/blog/latest-posts";
 import { UpcomingDepartures } from "@/components/upcoming-departures";
 import { HajjTrainingPosters } from "@/components/hajj-training-posters";
-import { SacredGallery } from "@/components/sacred-gallery";
+import { madinahCourtyardPhoto, SacredGallery } from "@/components/sacred-gallery";
 import {
   ClientVideoReviewsSection,
   FinalCTASection,
@@ -145,7 +145,7 @@ export function JourneyHome() {
             eyebrow="Sacred Places"
             title="Moments from Madinah"
             description="A visual reflection of the sacred places that inspire preparation, reverence, and anticipation before Hajj and Umrah."
-            images={[...siteConfig.assets.media.madinahImages]}
+            images={[madinahCourtyardPhoto, ...siteConfig.assets.media.madinahImages.slice(1)]}
           />
         </div>
         <div data-home-section="training">
