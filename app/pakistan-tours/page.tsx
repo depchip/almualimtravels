@@ -1,3 +1,4 @@
+import { TourHighlightVideo } from "@/components/tour-highlight-video";
 import { DomesticPackageCatalog } from "@/components/domestic-package-catalog";
 import { InquiryCTA } from "@/components/site-sections";
 import { PageHero } from "@/components/ui/page-hero";
@@ -12,7 +13,11 @@ export const metadata = buildMetadata({
   path: "/pakistan-tours",
 });
 
-const tourVideos = siteConfig.assets.media.pakistanTourVideos;
+const tourHighlights = [
+  { title: "A boat ride in northern Pakistan", poster: "lake-boat" },
+  { title: "Boats on turquoise waters", poster: "lake-overlook" },
+  { title: "The road to Passu Cones", poster: "passu-cones" },
+] as const;
 
 export default function PakistanToursPage() {
   return (
@@ -34,13 +39,16 @@ export default function PakistanToursPage() {
         <SectionHeading
           eyebrow="Tour Highlights"
           title="A glimpse of the road ahead"
-          description="Short clips from your Pakistan tour library to help visitors feel the mood and destination style."
+          description="Watch short clips from our Pakistan tours."
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {tourVideos.map((src) => (
-            <div key={src} className="overflow-hidden rounded-[2rem] bg-primary p-3 shadow-glow">
-              <video src={src} controls preload="metadata" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
-            </div>
+          {tourHighlights.map(({ title, poster }, index) => (
+            <TourHighlightVideo
+              key={poster}
+              src={siteConfig.assets.media.pakistanTourVideos[index]}
+              poster={`/assets/media/images/pakistan/${poster}.webp`}
+              title={title}
+            />
           ))}
         </div>
       </section>
