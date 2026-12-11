@@ -33,12 +33,12 @@ export default function HajjPackagesPage() {
         <div className="mt-12">
           <PackageGrid type="Hajj" />
         </div>
+        <HajjPosterBanner
+          compact
+          title="See the official Hajj package posters"
+          description="Review the printed posters for full pricing tiers and itinerary details before you book."
+        />
       </section>
-      <HajjPosterBanner
-        eyebrow="Official Posters"
-        title="See the official Hajj package posters"
-        description="Review the printed posters for full pricing tiers and itinerary details before you book."
-      />
       <SacredGallery
         eyebrow="Sacred Journey"
         title="Visuals from the Haramain"

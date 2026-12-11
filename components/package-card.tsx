@@ -107,6 +107,13 @@ export function PackageCard({ pkg }: { pkg: TravelPackage }) {
         </div>
 
         <div className="mt-auto pt-8" data-ui="package-card-actions">
+          {pkg.posterImage && (
+            <a href={pkg.posterImage} target="_blank" rel="noreferrer"
+               aria-label={`Full poster for ${pkg.title} (opens in a new tab)`}
+               className="mb-3 inline-flex min-h-10 items-center text-sm font-semibold text-[#83b6ff] hover:underline">
+              Full poster <ArrowRight size={16} className="ml-2" aria-hidden="true" />
+            </a>
+          )}
           <Link href={packageHref} className="block">
             <Button size="lg" className="w-full rounded-xl">
               Book Now
