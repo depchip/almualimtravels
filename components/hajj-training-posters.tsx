@@ -6,6 +6,11 @@ import { siteConfig } from "@/lib/site";
 
 import { SectionHeading } from "@/components/ui/section-heading";
 
+const trainingPreviews = [
+  { cover: "/assets/media/posters/hajj/hajj-training-makkah-cover.webp", venue: "Jamia Masjid Madinah" },
+  { cover: "/assets/media/posters/hajj/hajj-training-madinah-cover.webp", venue: "Muhammadi Masjid" },
+];
+
 type HajjTrainingPostersProps = {
   eyebrow?: string;
   title?: string;
@@ -52,23 +57,27 @@ export function HajjTrainingPosters({
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
-            {siteConfig.assets.media.hajjTrainingPosters.map((poster, index) => (
+            {trainingPreviews.map(({ cover, venue }, index) => (
               <a
-                key={poster}
-                href={poster}
+                key={cover}
+                href={siteConfig.assets.media.hajjTrainingPosters[index]}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`View full Hajj training poster ${index + 1} (opens in a new tab)`}
+                aria-label={`View full Hajj training poster for ${venue} (opens in a new tab)`}
                 className="gold-ring group block overflow-hidden rounded-[1.75rem] bg-white p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffda39]"
               >
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
                   <Image
-                    src={poster}
-                    alt={`Hajj training schedule poster ${index + 1}`}
+                    src={cover}
+                    alt=""
                     fill
-                    className="object-contain"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                     sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 320px"
                   />
+                  <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent p-4 sm:p-5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#ffda39]">Hajj training</span>
+                    <span className="mt-1 text-xl font-semibold leading-tight text-white">{venue}</span>
+                  </div>
                 </div>
                 <span className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-foreground group-hover:underline">
                   <Maximize2 size={15} aria-hidden="true" />
