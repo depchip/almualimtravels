@@ -63,7 +63,7 @@
   max-width: 1380px;
 }
 .journey-header {
-  position: absolute;
+  position: fixed;
   inset: 18px 24px auto;
   z-index: 40;
 }
@@ -110,20 +110,141 @@
   font-weight: 500;
   color: #c2c8d0;
 }
-.journey-desktop-nav {
+.journey-restored-nav {
   display: flex;
   align-items: center;
-  gap: 23px;
+  gap: 17px;
   margin-left: auto;
 }
-.journey-desktop-nav a {
-  font-size: 12px;
+.journey-restored-nav a {
+  font-size: 11px;
   color: #d5d7dc;
   white-space: nowrap;
 }
-.journey-desktop-nav a:hover,
-.journey-desktop-nav a[aria-current] {
+.journey-restored-nav a:hover,
+.journey-restored-nav a[aria-current] {
   color: #ffda40;
+}
+.journey-restored-nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.journey-umrah {
+  position: relative;
+}
+.journey-umrah-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  font-size: 11px;
+  color: #d5d7dc;
+  white-space: nowrap;
+  anchor-name: --journey-umrah;
+}
+.journey-umrah-trigger:is(
+  :hover,
+  [aria-expanded="true"],
+  [data-current="true"]
+) {
+  color: #ffda40;
+}
+.journey-umrah-trigger[data-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.journey-umrah-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 230px;
+  padding: 8px;
+  border: 1px solid #343b49;
+  border-radius: 16px;
+  background: #111822;
+  color: #f6f6f3;
+  box-shadow: 0 20px 55px #0008;
+}
+.journey-umrah-menu[hidden] {
+  display: none;
+}
+.journey-umrah-menu[popover] {
+  position: fixed;
+  inset: auto;
+  top: 105px;
+  left: calc(50% - 115px);
+  margin: 8px 0 0;
+}
+.journey-restored-nav .journey-umrah-menu a {
+  display: block;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.journey-umrah-menu a:hover {
+  background: #ffffff0a;
+}
+.journey-restored-nav .journey-nav-mobile-contact {
+  display: none;
+}
+@supports (position-anchor: --journey-umrah) {
+  .journey-umrah-menu[popover] {
+    position-anchor: --journey-umrah;
+    top: anchor(bottom);
+    left: anchor(left);
+  }
+}
+@media (max-width: 1250px) {
+  .journey-restored-nav {
+    display: none;
+  }
+  .journey-book {
+    margin-left: auto;
+  }
+  .journey-menu-toggle {
+    display: block;
+  }
+  .journey-restored-nav[data-open="true"] {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0 auto;
+    max-width: 1450px;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    padding: 14px;
+    border: 1px solid #303640;
+    border-radius: 20px;
+    background: #10151c;
+  }
+  .journey-restored-nav[data-open="true"] > a,
+  .journey-restored-nav[data-open="true"] .journey-umrah-trigger {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #ffffff0c;
+  }
+  .journey-restored-nav .journey-umrah-trigger {
+    justify-content: space-between;
+  }
+  .journey-umrah-menu {
+    position: static;
+    width: 100%;
+    margin-block: 5px 10px;
+    box-shadow: none;
+  }
+  .journey-restored-nav .journey-nav-mobile-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffda40;
+  }
 }
 .journey-button,
 .journey-outline {
@@ -920,7 +1041,7 @@
   }
 }
 @media (max-width: 1150px) {
-  .journey-desktop-nav {
+  .journey-restored-nav {
     gap: 15px;
   }
   .journey-nav {
@@ -933,7 +1054,7 @@
     padding: 12px 16px;
     gap: 10px;
   }
-  .journey-desktop-nav a {
+  .journey-restored-nav a {
     font-size: 10px;
   }
   .journey-hero {
@@ -956,7 +1077,7 @@
   }
 }
 @media (max-width: 950px) {
-  .journey-desktop-nav {
+  .journey-restored-nav {
     display: none;
   }
   .journey-book {
@@ -1298,7 +1419,16 @@
 }
 @media (max-width: 767px) {
   .journey-site .journey-floating-label,
-  .journey-site .chatbot-label { display: none !important; }
-  .journey-site .journey-whatsapp { width: 48px; height: 48px; bottom: 90px; }
-  .journey-site .journey-mobile-inquiry button { background: #ffda40; color: #10131a; }
+  .journey-site .chatbot-label {
+    display: none !important;
+  }
+  .journey-site .journey-whatsapp {
+    width: 48px;
+    height: 48px;
+    bottom: 90px;
+  }
+  .journey-site .journey-mobile-inquiry button {
+    background: #ffda40;
+    color: #10131a;
+  }
 }
