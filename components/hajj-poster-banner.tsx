@@ -1,5 +1,5 @@
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
 import Image from "next/image";
-import Link from "next/link";
 
 import { AnimatedSection } from "@/components/animated-section";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -26,13 +26,8 @@ export function HajjPosterBanner({
       <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2">
         {hajjPackages.map((pkg, index) => (
           <AnimatedSection key={pkg.id} delay={index * 0.08}>
-            <Link
-              href={compact ? pkg.posterImage! : `/packages/${pkg.id}`}
-              target={compact ? "_blank" : undefined}
-              rel={compact ? "noreferrer" : undefined}
-              aria-label={compact ? `Open full-size ${pkg.title} poster (opens in a new tab)` : undefined}
-              className="group block overflow-hidden rounded-2xl shadow-lg transition-shadow hover:shadow-2xl"
-            >
+            <GalleryImageViewer src={pkg.posterImage!} label={`${pkg.title} poster`} showExpandIcon={false}
+              className="group block overflow-hidden rounded-2xl shadow-lg transition-shadow hover:shadow-2xl">
               <Image
                 src={pkg.posterImage as string}
                 alt={`${pkg.title} poster`}
@@ -40,7 +35,7 @@ export function HajjPosterBanner({
                 height={1000}
                 className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
               />
-            </Link>
+            </GalleryImageViewer>
           </AnimatedSection>
         ))}
       </div>

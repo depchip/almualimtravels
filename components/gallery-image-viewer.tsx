@@ -3,10 +3,12 @@
 import { Maximize2, X } from "lucide-react";
 import { type ReactNode, useRef } from "react";
 
-export function GalleryImageViewer({ src, label, children }: {
+export function GalleryImageViewer({ src, label, children, className = "absolute inset-0 block", showExpandIcon = true }: {
   src: string;
   label: string;
   children: ReactNode;
+  className?: string;
+  showExpandIcon?: boolean;
 }) {
   const viewer = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLAnchorElement>(null);
@@ -18,7 +20,7 @@ export function GalleryImageViewer({ src, label, children }: {
         href={src}
         aria-label={`Open full image: ${label}`}
         aria-haspopup="dialog"
-        className="absolute inset-0 block focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#ffda39]"
+        className={`${className} focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#ffda39]`}
         onClick={(event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !viewer.current?.showModal) return;
           event.preventDefault();
@@ -26,9 +28,9 @@ export function GalleryImageViewer({ src, label, children }: {
         }}
       >
         {children}
-        <span className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-black/70 text-white">
+        {showExpandIcon && <span className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-black/70 text-white">
           <Maximize2 size={17} aria-hidden="true" />
-        </span>
+        </span>}
       </a>
       <dialog
         ref={viewer}

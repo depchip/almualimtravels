@@ -1,3 +1,4 @@
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BadgeCheck, CircleCheckBig } from "lucide-react";
@@ -80,10 +81,10 @@ export default async function PackageDetailPage({ params }: { params: Promise<{ 
                   </Button>
                 </Link>
                 {pkg.posterImage && (
-                  <a href={pkg.posterImage} target="_blank" rel="noreferrer"
+                  <GalleryImageViewer src={pkg.posterImage} label={`${pkg.title} poster`} showExpandIcon={false}
                      className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-[#83b6ff] hover:underline">
-                    View full package poster <span className="sr-only">(opens in a new tab)</span>
-                  </a>
+                    View full package poster
+                  </GalleryImageViewer>
                 )}
               </div>
             </div>

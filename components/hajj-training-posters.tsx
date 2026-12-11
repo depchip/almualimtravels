@@ -1,3 +1,4 @@
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
 import { Maximize2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,12 +59,11 @@ export function HajjTrainingPosters({
 
           <div className="grid gap-5 md:grid-cols-2">
             {trainingPreviews.map(({ cover, venue }, index) => (
-              <a
+              <GalleryImageViewer
                 key={cover}
-                href={siteConfig.assets.media.hajjTrainingPosters[index]}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View full Hajj training poster for ${venue} (opens in a new tab)`}
+                src={siteConfig.assets.media.hajjTrainingPosters[index]}
+                showExpandIcon={false}
+                label={`View full Hajj training poster for ${venue}`}
                 className="gold-ring group block overflow-hidden rounded-[1.75rem] bg-white p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffda39]"
               >
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
@@ -83,7 +83,7 @@ export function HajjTrainingPosters({
                   <Maximize2 size={15} aria-hidden="true" />
                   View full poster
                 </span>
-              </a>
+              </GalleryImageViewer>
             ))}
           </div>
         </div>

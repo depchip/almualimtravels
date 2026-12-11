@@ -1,3 +1,4 @@
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -33,7 +34,7 @@ export function UmrahPosterBanner({
       <SectionHeading eyebrow={eyebrow} title={title} description={description} align="center" />
       <div className="mx-auto mt-10 max-w-2xl">
         <AnimatedSection>
-          <Link href={href} className="group block overflow-hidden rounded-2xl shadow-lg transition-shadow hover:shadow-2xl">
+          <GalleryImageViewer src={featuredUmrah.poster} label={featuredUmrah.alt} showExpandIcon={false} className="group block overflow-hidden rounded-2xl shadow-lg transition-shadow hover:shadow-2xl">
             <Image
               src={featuredUmrah.poster}
               alt={featuredUmrah.alt}
@@ -41,7 +42,12 @@ export function UmrahPosterBanner({
               height={1000}
               className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
             />
-          </Link>
+          </GalleryImageViewer>
+          <div className="mt-4 text-center">
+            <Link href={href} className="text-sm font-semibold text-[#83b6ff] hover:underline">
+              {href === "/contact" ? "Ask about this package" : "View Umrah packages"}
+            </Link>
+          </div>
         </AnimatedSection>
       </div>
     </section>

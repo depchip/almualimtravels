@@ -1,3 +1,4 @@
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, Hotel, MapPin, Plane, Timer } from "lucide-react";
@@ -125,11 +126,11 @@ export function PackageCard({
 
         <div className="mt-auto pt-8" data-ui="package-card-actions">
           {pkg.posterImage && (
-            <a href={pkg.posterImage} target="_blank" rel="noreferrer"
-               aria-label={`Full poster for ${posterPreview ? pkg.heroLabel + " " : ""}${pkg.title} (opens in a new tab)`}
-               className="mb-3 inline-flex min-h-10 items-center text-sm font-semibold text-[#83b6ff] hover:underline">
+            <GalleryImageViewer src={pkg.posterImage}
+               label={`Full poster for ${posterPreview ? pkg.heroLabel + " " : ""}${pkg.title}`}
+               className="mb-3 inline-flex min-h-10 items-center text-sm font-semibold text-[#83b6ff] hover:underline" showExpandIcon={false}>
               Full poster <ArrowRight size={16} className="ml-2" aria-hidden="true" />
-            </a>
+            </GalleryImageViewer>
           )}
           <Link
             href={action.href}

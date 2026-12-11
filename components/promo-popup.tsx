@@ -1,5 +1,7 @@
 "use client";
 
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
+
 import { useEffect, useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -102,25 +104,23 @@ export function PromoPopup() {
             <X size={20} />
           </button>
 
-          <Link
-            href={poster.href}
-            onClick={close}
-            className="group block overflow-hidden rounded-xl bg-white shadow-2xl sm:rounded-2xl"
-          >
-            <div className="overflow-hidden">
-              <Image
-                src={poster.src}
-                alt={poster.alt}
-                width={600}
-                height={750}
-                className="block h-auto max-h-[70vh] w-full object-contain"
-                priority
-              />
-            </div>
-            <div className="px-3 py-2 text-center sm:py-3">
-              <span className="text-sm font-semibold text-gray-700">{poster.label}</span>
-            </div>
-          </Link>
+          <div className="overflow-hidden rounded-xl bg-white shadow-2xl sm:rounded-2xl">
+            <GalleryImageViewer src={poster.src} label={poster.alt} className="relative block">
+              <div className="overflow-hidden">
+                <Image
+                  src={poster.src}
+                  alt={poster.alt}
+                  width={600}
+                  height={750}
+                  className="block h-auto max-h-[70vh] w-full object-contain"
+                  priority
+                />
+              </div>
+            </GalleryImageViewer>
+            <Link href={poster.href} onClick={close} className="block px-3 py-3 text-center text-sm font-semibold text-gray-700 underline">
+              View package details
+            </Link>
+          </div>
 
           {/* Dots */}
           {hasMany && <div className="mt-3 flex justify-center gap-2">

@@ -1,3 +1,4 @@
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
 import Image from "next/image";
 import { BadgeInfo, BedDouble, MapPinned, Phone, Users } from "lucide-react";
 
@@ -121,13 +122,15 @@ export function PackageJourneyDetails({ pkg }: { pkg: TravelPackage }) {
           {pkg.posterImage ? (
             <div className="gold-ring overflow-hidden rounded-[2rem] bg-white p-3">
               <div className="relative aspect-[3/4] overflow-hidden rounded-[1.5rem]">
-                <Image
-                  src={pkg.posterImage}
-                  alt={`${pkg.title} official poster`}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 45vw, 30vw"
-                />
+                <GalleryImageViewer src={pkg.posterImage} label={`${pkg.title} official poster`}>
+                  <Image
+                    src={pkg.posterImage}
+                    alt={`${pkg.title} official poster`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 45vw, 30vw"
+                  />
+                </GalleryImageViewer>
               </div>
               <p className="mt-3 flex items-center gap-2 px-2 pb-1 text-xs text-muted-foreground">
                 <MapPinned className="h-3.5 w-3.5 text-primary" />

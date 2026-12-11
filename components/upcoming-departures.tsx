@@ -1,3 +1,4 @@
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Maximize2 } from "lucide-react";
@@ -38,11 +39,11 @@ export function UpcomingDepartures() {
                        sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
                        className="object-cover" />
               </Link>
-              <a href={pkg.poster} target="_blank" rel="noreferrer"
-                 aria-label={`Full poster for ${pkg.title} (opens in a new tab)`}
-                 className="absolute bottom-3 right-3 flex min-h-10 items-center gap-2 rounded-full bg-[#0b111b] px-3 text-xs font-semibold text-white hover:text-yellow-300">
+              <GalleryImageViewer src={pkg.poster}
+                 label={`Full poster for ${pkg.title}`}
+                 className="absolute bottom-3 right-3 flex min-h-10 items-center gap-2 rounded-full bg-[#0b111b] px-3 text-xs font-semibold text-white hover:text-yellow-300" showExpandIcon={false}>
                 <Maximize2 size={14} aria-hidden="true" /> Full poster
-              </a>
+              </GalleryImageViewer>
             </div>
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#83b6ff]">{pkg.category} · {pkg.duration}</p>
@@ -62,13 +63,13 @@ export function UpcomingDepartures() {
         </summary>
         <div className="grid gap-5 p-5 pt-0 sm:grid-cols-2 xl:grid-cols-3">
           {packages.map((pkg) => (
-            <a key={pkg.href} href={pkg.poster} target="_blank" rel="noreferrer"
-               aria-label={`Open full-size poster for ${pkg.title} (opens in a new tab)`}
-               className="rounded-xl border border-[#263850] p-3">
+            <GalleryImageViewer key={pkg.href} src={pkg.poster}
+               label={`Open full-size poster for ${pkg.title}`}
+               className="rounded-xl border border-[#263850] p-3" showExpandIcon={false}>
               <Image src={pkg.poster} alt={`${pkg.title} poster`} width={800} height={1000}
                      className="h-auto w-full rounded-lg" />
               <span className="mt-3 block text-sm font-semibold text-white">{pkg.title}</span>
-            </a>
+            </GalleryImageViewer>
           ))}
         </div>
       </details>
