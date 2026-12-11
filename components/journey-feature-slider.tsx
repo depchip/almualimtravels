@@ -16,6 +16,7 @@ import { siteConfig } from "@/lib/site";
 const slides = [
   {
     title: "Makkah",
+    desktopImage: "/assets/media/images/hero/makkah-dawn-2k.webp",
     headline: ["Makkah", "Guided Umrah"],
     eyebrow: "Sacred Travel, Guided Properly",
     image: siteConfig.assets.media.makkahImages[3],
@@ -37,6 +38,7 @@ const slides = [
   },
   {
     title: "Madinah",
+    desktopImage: "/assets/media/images/hero/madinah-journey-2k.webp",
     headline: ["Madinah", "A Place of Peace"],
     eyebrow: "A Journey of Peace and Reflection",
     image: siteConfig.assets.media.madinahImages[3],
@@ -54,6 +56,7 @@ const slides = [
   },
   {
     title: "Pakistan Tours",
+    desktopImage: "/assets/media/images/hero/hunza-karimabad-2k.webp",
     headline: ["Explore", "Pakistan"],
     eyebrow: "Discover the Beauty of Pakistan",
     image: "/assets/media/images/hero/hunza-karimabad.webp",
@@ -71,6 +74,7 @@ const slides = [
   },
   {
     title: "World Tours",
+    desktopImage: "/assets/media/images/hero/world-tour-2k.webp",
     headline: ["Discover", "the World"],
     eyebrow: "New Places, Lasting Memories",
     image: "/assets/media/images/hero/world-tour.webp",
@@ -92,6 +96,7 @@ const slides = [
   },
   {
     title: "Ticketing Services",
+    desktopImage: "/assets/media/images/hero/ticketing-2k.webp",
     headline: ["Book Your", "Next Flight"],
     focalPoint: "ticketing",
     eyebrow: "Your Next Journey Starts Here",
@@ -110,6 +115,7 @@ const slides = [
   },
   {
     title: "Worldwide Visa Services",
+    desktopImage: "/assets/media/images/hero/visa-services-2k.webp",
     headline: ["Worldwide", "Visa Services"],
     focalPoint: "visa",
     eyebrow: "Prepare for What’s Ahead",
@@ -238,6 +244,7 @@ export function JourneyHeroBackground() {
           data-service={slide.focalPoint}
           data-active={i === active}
         >
+          <source media="(min-width: 1440px)" srcSet={slide.desktopImage} type="image/webp" />
           {slide.webp && <source srcSet={slide.webp} type="image/webp" />}
           <Image
             src={slide.image}

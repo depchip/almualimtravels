@@ -65,7 +65,7 @@
   max-width: 1380px;
 }
 @media (min-width: 1024px) {
-  .journey-site[data-inner-page="true"] main .section-shell {
+  .journey-site main :is(.journey-page-hero, .journey-package-detail-hero).section-shell {
     width: min(var(--journey-frame-width), calc(100% - 2 * var(--journey-desktop-gutter)));
     max-width: none;
     padding-inline: 0;
