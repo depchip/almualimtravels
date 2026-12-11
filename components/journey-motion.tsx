@@ -66,7 +66,9 @@ export function JourneyMotion() {
       let frame = 0;
       let tilted: HTMLElement | null = null;
       const resetTilt = () => {
-        if (tilted) tilted.style.rotate = "0deg";
+        if (tilted)
+          tilted.style.transform =
+            "perspective(900px) rotateX(0deg) rotateY(0deg)";
         tilted = null;
       };
       const pointer = (event: PointerEvent) => {
@@ -81,16 +83,26 @@ export function JourneyMotion() {
               "a,button,input,select,textarea,summary",
             ),
           );
-          const card = (event.target as Element)?.closest<HTMLElement>(
-            '[data-ui="package-card"], main .gold-ring:has(img)',
+          const surface = (event.target as Element)?.closest<HTMLElement>(
+            "[data-motion-tilt-surface]",
           );
-          if (card !== tilted) resetTilt();
-          if (card) {
-            tilted = card;
-            const rect = card.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            card.style.rotate = `${-y} ${x || 0.001} 0 ${Math.hypot(x, y) * 5}deg`;
+          const layer =
+            surface?.querySelector<HTMLElement>("[data-motion-tilt-layer]") ??
+            null;
+          if (layer !== tilted) resetTilt();
+          if (surface && layer) {
+            tilted = layer;
+            // Measure the stationary clipping frame, never the animated image.
+            const rect = surface.getBoundingClientRect();
+            const x = Math.max(
+              -0.5,
+              Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5),
+            );
+            const y = Math.max(
+              -0.5,
+              Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5),
+            );
+            layer.style.transform = `perspective(900px) rotateX(${-y * 3}deg) rotateY(${x * 3}deg)`;
           }
         });
       };
@@ -111,11 +123,15 @@ export function JourneyMotion() {
       }
       document.addEventListener("pointermove", pointer, { passive: true });
       document.addEventListener("pointerleave", leave);
+      window.addEventListener("scroll", resetTilt, { passive: true });
+      window.addEventListener("blur", leave);
       cleanup = () => {
         observer?.disconnect();
         cancelAnimationFrame(frame);
         document.removeEventListener("pointermove", pointer);
         document.removeEventListener("pointerleave", leave);
+        window.removeEventListener("scroll", resetTilt);
+        window.removeEventListener("blur", leave);
         window.removeEventListener("scroll", updateProgress);
         window.removeEventListener("resize", updateProgress);
         targets.forEach((el) => el.classList.remove("journey-reveal-pending"));

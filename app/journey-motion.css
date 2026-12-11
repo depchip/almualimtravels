@@ -345,9 +345,7 @@
   .journey-site :is(.gold-ring, .journey-feature-image):hover img {
     transform: scale(1.06);
   }
-  .journey-site :is([data-ui="package-card"], .soft-card):hover {
-    translate: 0 -5px;
-  }
+  /* The hit area stays fixed; only the image layer responds to the pointer. */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .journey-site .journey-reveal {
       animation: journey-reveal-in linear both;
@@ -428,13 +426,19 @@
   }
 }
 
-/* Fine-pointer tilt and progressive reading, as in the reference. */
-.journey-site :is([data-ui="package-card"], main .gold-ring:has(img)) {
-  transition:
-    rotate 0.12s ease-out,
-    border-color 0.4s,
-    box-shadow 0.4s,
-    translate 0.5s var(--journey-ease);
+/* Depth is confined to a clipped visual layer, never a card's text or hit area. */
+.journey-site [data-motion-tilt-surface] {
+  overflow: hidden;
+  isolation: isolate;
+}
+.journey-site [data-motion-tilt-layer] {
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.24s ease-out;
+  pointer-events: none;
+}
+.journey-site [data-ui="package-card"] {
+  translate: 0;
+  rotate: 0deg;
 }
 .journey-preserved-introduction {
   view-timeline: --journey-reading;

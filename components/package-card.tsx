@@ -36,9 +36,10 @@ export function PackageCard({ pkg }: { pkg: TravelPackage }) {
 
   return (
     <div data-ui="package-card" className="mesh-panel gold-ring flex h-full flex-col overflow-hidden rounded-[2rem] border border-primary/10">
-      <div className={`relative aspect-[5/3] ${isSacredPackage ? "p-0" : `bg-gradient-to-br ${themeStyles[pkg.theme]} p-6`}`}>
+      <div data-motion-tilt-surface className={`relative overflow-hidden aspect-[5/3] ${isSacredPackage ? "p-0" : `bg-gradient-to-br ${themeStyles[pkg.theme]} p-6`}`}>
         {packageImage ? (
           <>
+            <div data-motion-tilt-layer className="absolute inset-0">
             <Image
               src={packageImage}
               alt={pkg.location}
@@ -46,6 +47,7 @@ export function PackageCard({ pkg }: { pkg: TravelPackage }) {
               className="object-cover"
               sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             />
+            </div>
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,30,0.18),rgba(8,15,30,0.48),rgba(8,15,30,0.78))]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.18),transparent_34%)]" />
           </>
