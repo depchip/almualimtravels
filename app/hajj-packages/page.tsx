@@ -2,7 +2,7 @@ import { FAQSection } from "@/components/faq-section";
 import { HajjPosterBanner } from "@/components/hajj-poster-banner";
 import { HajjTrainingPosters } from "@/components/hajj-training-posters";
 import { PackageGrid } from "@/components/page-grid";
-import { SacredGallery } from "@/components/sacred-gallery";
+import { madinahCourtyardPhoto, SacredGallery } from "@/components/sacred-gallery";
 import { InquiryCTA } from "@/components/site-sections";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -46,16 +46,7 @@ export default function HajjPackagesPage() {
         images={[
           siteConfig.assets.media.makkahImages[0],
           siteConfig.assets.media.makkahImages[3],
-          {
-            src: "/assets/media/images/madinah/madinah-courtyard-gallery.webp",
-            alt: "Open umbrellas over the courtyard of Al-Masjid an-Nabawi in Madinah",
-            credit: {
-              author: "King Eliot",
-              source: "https://commons.wikimedia.org/wiki/File:Masjid_e_Nabawi_Courtyard_Umbrellas.jpg",
-              license: "CC BY-SA 4.0",
-              licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-            },
-          },
+          madinahCourtyardPhoto,
           siteConfig.assets.media.madinahImages[3],
         ]}
       />

@@ -2,7 +2,7 @@ import videos from "@/data/videos.json";
 
 import { FAQSection } from "@/components/faq-section";
 import { InquiryCTA } from "@/components/site-sections";
-import { SacredGallery } from "@/components/sacred-gallery";
+import { madinahCourtyardPhoto, SacredGallery } from "@/components/sacred-gallery";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { VideoShowcase } from "@/components/video-showcase";
@@ -86,7 +86,7 @@ export default function UmrahWithGuidancePage() {
         eyebrow="Sacred Places"
         title="Moments from Makkah and Madinah"
         description="A glimpse of the sacred surroundings that make the Umrah journey deeply memorable and spiritually uplifting."
-        images={[...siteConfig.assets.media.makkahImages.slice(0, 2), ...siteConfig.assets.media.madinahImages.slice(0, 2)]}
+        images={[...siteConfig.assets.media.makkahImages.slice(0, 2), madinahCourtyardPhoto, siteConfig.assets.media.madinahImages[1]]}
       />
 
       <VideoShowcase
