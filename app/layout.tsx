@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 
 import { FloatingActions } from "@/components/floating-actions";
 import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
+import { JourneyNav } from "@/components/journey-nav";
+import { JourneyShell } from "@/components/journey-shell";
 import { PromoPopup } from "@/components/promo-popup";
 import { SiteChrome } from "@/components/site-chrome";
 import { buildMetadata, organizationSchema, personSchema } from "@/lib/seo";
 
 import "./globals.css";
+import "./journey.css";
 
-const displayFont = Cormorant_Garamond({
-  subsets: ["latin"],
+const displayFont = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
   variable: "--font-display",
-  weight: ["500", "600", "700"],
+  weight: "500 700",
+  display: "swap",
 });
 
-const bodyFont = Manrope({
-  subsets: ["latin"],
+const bodyFont = localFont({
+  src: "./fonts/manrope-latin.woff2",
   variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -46,15 +50,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <SiteChrome>
-          <Navbar />
-        </SiteChrome>
-        <main className="min-h-screen pb-24 md:pb-0">{children}</main>
-        <SiteChrome>
-          <Footer />
-          <FloatingActions />
-          <PromoPopup />
-        </SiteChrome>
+        <JourneyShell>
+          <SiteChrome>
+            <JourneyNav />
+          </SiteChrome>
+          <main className="min-h-screen pb-24 md:pb-0">{children}</main>
+          <SiteChrome>
+            <Footer />
+            <FloatingActions />
+            <SiteChrome hideOnHome>
+              <PromoPopup />
+            </SiteChrome>
+          </SiteChrome>
+        </JourneyShell>
         {/* AI chatbot (bottom-left). Mobile offset and admin hiding live in globals.css. */}
         <Script
           src="https://al-muallim-travels-chatbot.vercel.app/widget.js"

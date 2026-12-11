@@ -1,0 +1,31 @@
+# AlMuallim travel website redesign
+
+The default homepage now uses a photo-led black, blue, and yellow design inspired by the supplied NestWild screenshot. The public navigation, cards, forms, footer, and existing destination pages share the new theme. Admin pages retain their existing presentation.
+
+## Content and preservation
+
+- Package details and pricing continue to come from `data/packages.json`.
+- Contact details, social destinations, and review totals continue to come from `lib/site.ts`.
+- Reviews and videos use the existing JSON collections. The journal uses the existing published-post query. Inquiry submissions retain the existing Formspree endpoint.
+- `components/legacy/home-page.tsx` preserves the previous homepage composition. `components/legacy/root-layout.tsx.backup` preserves the previous layout source.
+- Original components, media, routes, package data, and Firebase settings remain in the repository. New WebP photos are additional optimized copies.
+- The December offer appears in the homepage itself. The existing promotion popup remains available on the other public pages.
+
+## Main files
+
+- `components/journey-home.tsx`: new homepage composition.
+- `components/journey-nav.tsx`: desktop and mobile navigation.
+- `components/journey-shell.tsx`: scopes the public theme away from admin pages.
+- `app/journey.css`: responsive public theme, including reduced-motion support.
+
+The previously empty `app/robots.ts` now exports a valid static robots route, allowing production builds to complete.
+
+The existing Manrope and Cormorant Garamond fonts are bundled in `app/fonts` with their Open Font Licenses. Loading them through `next/font/local` avoids an external Google Fonts request and the locked Next.js font loader's URL-parsing failure during builds.
+
+## Build and deployment
+
+Run `npm ci` and `npm run build`. The static export is generated in `out/`. Retain the deployment environment's existing public Firebase and Cloudinary variables; `.env.example` lists the expected keys. Local environment values must not be committed.
+
+Publish through the existing repository deployment pipeline. The source commit preceding this redesign is `049775a417c78ed3a0dbbb0791db586e9dbe1eac`. To restore the previous design, revert the redesign commit through Git and redeploy; no original asset recovery is needed.
+
+Responsive layout and resource-priority choices follow Modern Web Guidance. Browser verification covers desktop and 390px layouts, public routes, navigation, FAQs, video controls, and an intercepted inquiry submission without sending a real inquiry.

@@ -66,19 +66,19 @@ export function InquiryForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="mesh-panel gold-ring rounded-[2rem] p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <Input placeholder="Your full name" {...register("name")} />
+          <Input aria-label="Your full name" autoComplete="name" placeholder="Your full name" {...register("name")} />
           {errors.name ? <p className="mt-2 text-sm text-red-600">{errors.name.message}</p> : null}
         </div>
         <div>
-          <Input placeholder="Phone number" {...register("phone")} />
+          <Input aria-label="Phone number" type="tel" autoComplete="tel" placeholder="Phone number" {...register("phone")} />
           {errors.phone ? <p className="mt-2 text-sm text-red-600">{errors.phone.message}</p> : null}
         </div>
         <div>
-          <Input type="email" placeholder="Email address" {...register("email")} />
+          <Input aria-label="Email address" autoComplete="email" type="email" placeholder="Email address" {...register("email")} />
           {errors.email ? <p className="mt-2 text-sm text-red-600">{errors.email.message}</p> : null}
         </div>
         <div>
-          <Select {...register("serviceType")}>
+          <Select aria-label="Service type" {...register("serviceType")}>
             <option value="Hajj">Hajj</option>
             <option value="Umrah">Umrah</option>
             <option value="Tour">Tour</option>
@@ -87,14 +87,14 @@ export function InquiryForm() {
           {errors.serviceType ? <p className="mt-2 text-sm text-red-600">{errors.serviceType.message}</p> : null}
         </div>
         <div>
-          <Input type="number" min={1} placeholder="Number of days" {...register("days")} />
+          <Input aria-label="Number of days" type="number" min={1} placeholder="Number of days" {...register("days")} />
         </div>
         <div>
-          <Input placeholder="Departure city" {...register("departureCity")} />
+          <Input aria-label="Departure city" placeholder="Departure city" {...register("departureCity")} />
         </div>
       </div>
       <div className="mt-5">
-        <Textarea placeholder="Tell us what you are planning and how we can help." {...register("message")} />
+        <Textarea aria-label="Your travel plans" placeholder="Tell us what you are planning and how we can help." {...register("message")} />
         {errors.message ? <p className="mt-2 text-sm text-red-600">{errors.message.message}</p> : null}
       </div>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
