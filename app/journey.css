@@ -1298,7 +1298,7 @@
 }
 @media (max-width: 767px) {
   .journey-site .journey-floating-label,
-  .journey-site .chatbot-label { display: none; }
+  .journey-site .chatbot-label { display: none !important; }
   .journey-site .journey-whatsapp { width: 48px; height: 48px; bottom: 90px; }
   .journey-site .journey-mobile-inquiry button { background: #ffda40; color: #10131a; }
 }
