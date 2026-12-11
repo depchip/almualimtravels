@@ -56,10 +56,10 @@ const slides = [
     title: "Pakistan Tours",
     headline: ["Explore", "Pakistan"],
     eyebrow: "Discover the Beauty of Pakistan",
-    image: "/assets/media/images/hero/pakistan-tour.webp",
+    image: "/assets/media/images/hero/hunza-karimabad.webp",
     webp: undefined,
-    card: "/assets/media/images/hero/pakistan-tour-card.webp",
-    alt: "Turquoise Attabad Lake surrounded by the mountains of Hunza, Pakistan",
+    card: "/assets/media/images/hero/hunza-karimabad-card.webp",
+    alt: "Baltit Fort and the village of Karimabad beneath the mountains of Hunza, Pakistan",
     description:
       "From Hunza’s mountain scenery to Skardu’s unforgettable landscapes, discover Pakistan with a journey planned for you.",
     cardTitle: "Pakistan — Closer to Nature",
