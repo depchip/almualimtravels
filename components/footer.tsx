@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Facebook, Linkedin, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
 import { siteConfig } from "@/lib/site";
@@ -90,14 +89,13 @@ export function Footer() {
         <div className="section-shell flex flex-col gap-4 py-5 text-sm text-primary-foreground/70 md:flex-row md:items-center md:justify-between">
           <p className="max-w-2xl">Copyright © 2025 AlMuallim Travel. All Rights Reserved By AlMuallim</p>
           <a
-            href="https://www.depchip.com"
+            href="https://hibrinix.com/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-3 self-start rounded-full border border-white/10 bg-white/5 px-3 py-2 hover:bg-white/10"
           >
             <span>Powered by</span>
-            <Image src={siteConfig.assets.branding.depchipLogo} alt="Depchip logo" width={28} height={28} className="rounded-full" />
-            <span className="font-medium text-primary-foreground">Depchip</span>
+            <span className="font-medium text-primary-foreground">Hibrinix</span>
           </a>
         </div>
       </div>
