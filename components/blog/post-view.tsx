@@ -19,8 +19,8 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
   const built = new Set(builtSlugs);
 
   return (
-    <article className="section-shell pb-20 pt-32 sm:pt-36">
-      <div className="mx-auto max-w-3xl">
+    <article className="journey-blog-article section-shell pb-20 pt-32 sm:pt-36">
+      <header>
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
           <ArrowLeft className="h-4 w-4" />
           All articles
@@ -29,8 +29,8 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
         <span className="mt-6 block w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
           {post.category}
         </span>
-        <h1 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{post.title}</h1>
-        {post.excerpt && <p className="mt-5 text-lg leading-8 text-muted-foreground">{post.excerpt}</p>}
+        <h1 className="mt-4 max-w-5xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{post.title}</h1>
+        {post.excerpt && <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">{post.excerpt}</p>}
 
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
           {post.authorName && (
@@ -48,17 +48,17 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
             {post.readingMinutes} min read
           </span>
         </div>
-      </div>
+      </header>
 
       {post.coverImage && (
-        <figure className="mx-auto mt-8 max-w-3xl overflow-hidden rounded-[2rem] bg-secondary/40 shadow-glow">
+        <figure className="mt-8 overflow-hidden rounded-[2rem] bg-secondary/40 shadow-glow">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={cloudinaryUrl(post.coverImage.publicId, COVER_TRANSFORM)}
             alt={post.coverImage.alt}
             width={1200}
             height={675}
-            className="aspect-video w-full object-cover"
+            className="block aspect-video w-full object-cover lg:aspect-[5/2]"
           />
         </figure>
       )}
