@@ -29,3 +29,10 @@ Run `npm ci` and `npm run build`. The static export is generated in `out/`. Reta
 Publish through the existing repository deployment pipeline. The source commit preceding this redesign is `049775a417c78ed3a0dbbb0791db586e9dbe1eac`. To restore the previous design, revert the redesign commit through Git and redeploy; no original asset recovery is needed.
 
 Responsive layout and resource-priority choices follow Modern Web Guidance. Browser verification covers desktop and 390px layouts, public routes, navigation, FAQs, video controls, and an intercepted inquiry submission without sending a real inquiry.
+## Original-content verification
+
+The homepage now retains the complete original section sequence, including the Hajj and monthly Umrah posters, planning information, full featured-package cards, scholar-led Umrah video, training resources, blog, all six client review videos, all original testimonials, and consultation copy. Its original hero copy and both original hero photographs are preserved in the new photo-led layout.
+
+The original Makkah and Madinah photo collections and Hajj training posters are also visible from the homepage. Public media, package data, and the content of the destination/detail pages remain unchanged. The prior template homepage source is preserved in `components/legacy/template-home-page.tsx.backup`.
+
+Before publication, compare the rendered homepage against a temporary render of `components/legacy/home-page.tsx`: every original text block, image/video source, and destination link must remain represented. Remove that temporary audit route before the production build.

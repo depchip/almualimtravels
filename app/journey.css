@@ -1432,3 +1432,124 @@
     color: #10131a;
   }
 }
+/* Preserve every original homepage section inside the new public theme. */
+.journey-original-hero h1 {
+  max-width: 850px;
+  font-size: clamp(2.4rem, 1.4rem + 2.4vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.journey-original-hero .journey-hero-copy {
+  max-width: 850px;
+}
+.journey-original-hero .journey-hero-copy > p:not(.journey-eyebrow) {
+  max-width: 620px;
+}
+.journey-original-hero .journey-hero-copy > .journey-original-hero-note {
+  font-size: 11px;
+  color: #b6c1cf;
+  margin-top: 18px;
+  max-width: 540px;
+}
+.journey-original-family .journey-feature-body p {
+  font-size: 11px;
+  line-height: 1.9;
+}
+.journey-original-family {
+  flex-basis: 300px;
+}
+.journey-original-promises {
+  padding-block: 32px;
+  border-bottom: 1px solid #292e36;
+}
+.journey-original-promises h2 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7eaff8;
+  margin-bottom: 20px;
+}
+.journey-original-promises ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.journey-original-promises li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: #c4cbd6;
+}
+.journey-original-promises li svg {
+  flex-shrink: 0;
+  color: #ffda40;
+  margin-top: 2px;
+}
+.journey-original-content [data-home-section] {
+  scroll-margin-top: 120px;
+}
+.journey-original-content .section-space {
+  padding-block: 60px;
+}
+.journey-original-content .section-shell {
+  width: calc(100% - 96px);
+  max-width: 1300px;
+  padding-inline: 0;
+}
+.journey-original-content [data-home-section="trust"] .bg-primary {
+  background: #11213b;
+}
+.journey-original-content [data-home-section="trust"] .font-display {
+  font-size: 30px;
+}
+.journey-original-content [data-home-section="guided-umrah"] video {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+  background: #080b10;
+}
+.journey-original-content [data-home-section="hajj-posters"] img,
+.journey-original-content [data-home-section="umrah-poster"] img {
+  object-fit: contain;
+}
+@media (max-width: 950px) {
+  .journey-original-content .section-shell {
+    width: calc(100% - 48px);
+  }
+  .journey-original-hero .journey-hero-bottom {
+    flex-wrap: wrap;
+  }
+  .journey-original-hero .journey-hero-copy {
+    flex: 1 1 100%;
+  }
+  .journey-original-family {
+    flex: 0 1 300px;
+    margin-left: auto;
+  }
+}
+@media (max-width: 650px) {
+  .journey-original-hero h1 {
+    font-size: clamp(2rem, 1.2rem + 3.5vw, 2.6rem);
+  }
+  .journey-original-hero .journey-hero-bottom {
+    padding-top: 55px;
+  }
+  .journey-original-promises ul {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .journey-original-promises li {
+    font-size: 12px;
+  }
+  .journey-original-content .section-space {
+    padding-block: 38px;
+  }
+  .journey-original-family {
+    flex: 0 1 auto;
+  }
+}
