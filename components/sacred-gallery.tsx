@@ -1,4 +1,4 @@
-import { Maximize2 } from "lucide-react";
+import { GalleryImageViewer } from "@/components/gallery-image-viewer";
 import Image from "next/image";
 
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -44,13 +44,7 @@ export function SacredGallery({ eyebrow, title, description, images }: SacredGal
               }`}
             >
               <div className="relative aspect-[4/5]">
-                <a
-                  href={src}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open full image: ${photo?.alt ?? `${title}, photo ${index + 1}`} (opens in a new tab)`}
-                  className="absolute inset-0 block focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#ffda39]"
-                >
+                <GalleryImageViewer src={src} label={photo?.alt ?? `${title}, photo ${index + 1}`}>
                   <Image
                     src={src}
                     alt={photo?.alt ?? title}
@@ -59,10 +53,7 @@ export function SacredGallery({ eyebrow, title, description, images }: SacredGal
                     sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
                   />
                   <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-                  <span className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-black/70 text-white">
-                    <Maximize2 size={17} aria-hidden="true" />
-                  </span>
-                </a>
+                </GalleryImageViewer>
               </div>
             </div>
           );
