@@ -5,6 +5,7 @@ import { InquiryCTA } from "@/components/site-sections";
 import { madinahCourtyardPhoto, SacredGallery } from "@/components/sacred-gallery";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { TourHighlightVideo } from "@/components/tour-highlight-video";
 import { VideoShowcase } from "@/components/video-showcase";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -45,7 +46,7 @@ export default function UmrahWithGuidancePage() {
         description="Travel with Mufti Furqan Mamji in an Umrah experience centered on Islamic guidance, practical preparation, and calm confidence throughout the journey."
       />
 
-      <section className="section-shell section-space grid gap-10 lg:grid-cols-[0.95fr,1.05fr]">
+      <section className="section-shell section-space grid items-center gap-8 lg:grid-cols-[minmax(0,38rem)_20rem] lg:justify-center lg:gap-10">
         <div className="mesh-panel gold-ring rounded-[2rem] p-6 sm:p-8">
           <SectionHeading
             eyebrow="About Mufti"
@@ -58,12 +59,11 @@ export default function UmrahWithGuidancePage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[2rem] bg-primary p-3 shadow-glow">
-          <video
+        <div className="mx-auto w-full max-w-xs">
+          <TourHighlightVideo
             src={siteConfig.assets.media.umrahHero}
-            controls
-            preload="metadata"
-            className="h-full min-h-[280px] w-full rounded-[1.5rem] object-cover sm:min-h-[380px]"
+            poster="/assets/media/images/umrah/guided-umrah-video.webp"
+            title="A glimpse of guided Umrah"
           />
         </div>
       </section>
