@@ -19,7 +19,7 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
   const built = new Set(builtSlugs);
 
   return (
-    <article className="journey-blog-article section-shell pb-20 pt-32 sm:pt-36">
+    <article className="journey-blog-frame section-shell pb-20 pt-32 sm:pt-36">
       <header>
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
           <ArrowLeft className="h-4 w-4" />
@@ -63,7 +63,7 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
         </figure>
       )}
 
-      <div className="mx-auto mt-10 max-w-3xl">
+      <div className="mt-10">
         <div
           className="post-content prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary prose-blockquote:border-l-accent prose-img:rounded-2xl"
           dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.contentHtml) }}
@@ -111,7 +111,7 @@ export function PostView({ post, related = [], builtSlugs = [] }: PostViewProps)
       </div>
 
       {related.length > 0 && (
-        <section className="mx-auto mt-20 max-w-6xl">
+        <section className="mt-20">
           <h2 className="font-display text-3xl font-semibold tracking-tight">Keep reading</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
