@@ -2,30 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Pause, Play } from "lucide-react";
 
 /** Decorative motion is optional; server-rendered content is always readable. */
 export function JourneyMotion() {
   const path = usePathname();
-  const [paused, setPaused] = useState(false);
   const ring = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const site = document.querySelector<HTMLElement>(".journey-site");
-    if (!site) return;
-    site.dataset.motionPaused = String(paused);
-    return () => {
-      delete site.dataset.motionPaused;
-    };
-  }, [paused]);
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let cleanup = () => {};
     const setup = () => {
       cleanup();
-      if (media.matches || paused) return;
+      if (media.matches) return;
       const site = document.querySelector<HTMLElement>(".journey-site");
       if (!site) return;
       const targets = [
@@ -144,7 +133,7 @@ export function JourneyMotion() {
       cleanup();
       media.removeEventListener("change", setup);
     };
-  }, [path, paused]);
+  }, [path]);
 
   return (
     <>
@@ -154,20 +143,6 @@ export function JourneyMotion() {
         aria-hidden="true"
       />
       <div ref={ring} className="journey-cursor-ring" aria-hidden="true" />
-      <button
-        className="journey-motion-toggle"
-        onClick={() => setPaused((value) => !value)}
-        aria-label={
-          paused ? "Play decorative animations" : "Pause decorative animations"
-        }
-      >
-        {paused ? (
-          <Play size={13} aria-hidden="true" />
-        ) : (
-          <Pause size={13} aria-hidden="true" />
-        )}
-        <span>{paused ? "Play motion" : "Pause motion"}</span>
-      </button>
     </>
   );
 }
