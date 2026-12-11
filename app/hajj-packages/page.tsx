@@ -43,7 +43,21 @@ export default function HajjPackagesPage() {
         eyebrow="Sacred Journey"
         title="Visuals from the Haramain"
         description="A visual reflection of the sacred places that inspire preparation, reverence, and anticipation before Hajj and Umrah."
-        images={[siteConfig.assets.media.makkahImages[0], siteConfig.assets.media.makkahImages[3], siteConfig.assets.media.madinahImages[0], siteConfig.assets.media.madinahImages[3]]}
+        images={[
+          siteConfig.assets.media.makkahImages[0],
+          siteConfig.assets.media.makkahImages[3],
+          {
+            src: "/assets/media/images/madinah/madinah-courtyard-gallery.webp",
+            alt: "Open umbrellas over the courtyard of Al-Masjid an-Nabawi in Madinah",
+            credit: {
+              author: "King Eliot",
+              source: "https://commons.wikimedia.org/wiki/File:Masjid_e_Nabawi_Courtyard_Umbrellas.jpg",
+              license: "CC BY-SA 4.0",
+              licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+            },
+          },
+          siteConfig.assets.media.madinahImages[3],
+        ]}
       />
       <HajjTrainingPosters
         title="Upcoming Hajj training sessions for pilgrims who want to prepare properly"
