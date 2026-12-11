@@ -1,5 +1,7 @@
 /* Public travel website theme. Original styles and components remain available. */
 .journey-site {
+  --journey-frame-width: 1450px;
+  --journey-desktop-gutter: 24px;
   --background: 220 15% 4%;
   --foreground: 0 0% 96%;
   --card: 220 12% 8%;
@@ -62,13 +64,20 @@
 .journey-site .section-shell {
   max-width: 1380px;
 }
+@media (min-width: 1024px) {
+  .journey-site[data-inner-page="true"] main .section-shell {
+    width: min(var(--journey-frame-width), calc(100% - 2 * var(--journey-desktop-gutter)));
+    max-width: none;
+    padding-inline: 0;
+  }
+}
 .journey-header {
   position: fixed;
-  inset: 18px 24px auto;
+  inset: 18px var(--journey-desktop-gutter) auto;
   z-index: 40;
 }
 .journey-nav {
-  max-width: 1450px;
+  max-width: var(--journey-frame-width);
   margin: auto;
   display: flex;
   align-items: center;

@@ -6,7 +6,7 @@ export function JourneyShell({ children }: { children: React.ReactNode }) {
   return path === "/admin" || path.startsWith("/admin/") ? (
     <>{children}</>
   ) : (
-    <div className="journey-site">
+    <div className="journey-site" data-inner-page={path !== "/"}>
       <JourneyMotion />
       {children}
     </div>
