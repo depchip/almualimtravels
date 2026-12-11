@@ -63,19 +63,19 @@ export function SacredGallery({ eyebrow, title, description, images }: SacredGal
                     <Maximize2 size={17} aria-hidden="true" />
                   </span>
                 </a>
-                {photo && (
-                  <p className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-[10px] text-white">
-                    <a className="underline" href={photo.credit.source}>{photo.credit.author}</a>
-                    {" · "}
-                    <a className="underline" href={photo.credit.licenseUrl}>{photo.credit.license}</a>
-                    {" · Cropped"}
-                  </p>
-                )}
               </div>
             </div>
           );
         })}
       </div>
+      {images.map((image) => typeof image !== "string" && (
+        <p key={image.src} data-photo-credit className="mt-4 text-xs text-muted-foreground xl:mt-10">
+          Courtyard photo by <a className="underline" href={image.credit.source}>{image.credit.author}</a>
+          {" · "}
+          <a className="underline" href={image.credit.licenseUrl}>{image.credit.license}</a>
+          {" · Cropped"}
+        </p>
+      ))}
     </section>
   );
 }

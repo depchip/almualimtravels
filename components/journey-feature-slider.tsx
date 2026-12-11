@@ -356,17 +356,15 @@ export function JourneyFeatureSlider() {
                 alt={slide.alt}
                 loading={i === 0 ? "eager" : "lazy"}
               />
-              {slide.photoCredit && (
-                <a
-                  href={slide.photoCredit.source}
-                  className="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-2 py-1 text-[10px] text-white hover:underline"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {slide.photoCredit.name} / CC BY-SA 4.0
-                </a>
-              )}
             </div>
+            {slide.photoCredit && (
+              <p data-photo-credit className="mt-1.5 text-[10px] text-slate-300">
+                Photo by <a href={slide.photoCredit.source} className="underline">{slide.photoCredit.name}</a>
+                {" · "}
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline">CC BY-SA 4.0</a>
+                {" · Cropped"}
+              </p>
+            )}
             <p className="journey-feature-category">
               {String(i + 1).padStart(2, "0")} / 06 · {slide.title}
             </p>
