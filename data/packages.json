@@ -1,6 +1,8 @@
 [
   {
     "id": "hajj-special-package-26-days",
+    "cardImage": "/assets/media/images/hero/hajj-makkah-card.webp",
+    "cardImageAlt": "The Kaaba and pilgrims at Masjid al-Haram in Makkah",
     "type": "Hajj",
     "title": "Hajj Special Package",
     "subtitle": "26-day Hajj journey with Shohda Hotel comfort, travelling alongside Mufti Furqan Ahmed Majji",
@@ -56,6 +58,8 @@
   },
   {
     "id": "hajj-fixed-aziziya",
+    "cardImage": "/assets/media/images/hero/hajj-madinah-card.webp",
+    "cardImageAlt": "The Green Dome and minarets of Al-Masjid an-Nabawi in Madinah",
     "type": "Hajj",
     "title": "Hajj Fixed Aziziya Package",
     "subtitle": "Dependable Aziziya-based Hajj journey with fixed, transparent pricing",
