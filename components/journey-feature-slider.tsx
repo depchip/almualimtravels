@@ -16,6 +16,7 @@ import { siteConfig } from "@/lib/site";
 const slides = [
   {
     title: "Makkah",
+    headline: ["Makkah", "Guided Umrah"],
     eyebrow: "Sacred Travel, Guided Properly",
     image: siteConfig.assets.media.makkahImages[3],
     webp: "/assets/media/images/makkah/makkah-dawn.webp",
@@ -36,6 +37,7 @@ const slides = [
   },
   {
     title: "Madinah",
+    headline: ["Madinah", "A Place of Peace"],
     eyebrow: "A Journey of Peace and Reflection",
     image: siteConfig.assets.media.madinahImages[3],
     webp: "/assets/media/images/madinah/madinah-journey.webp",
@@ -52,6 +54,7 @@ const slides = [
   },
   {
     title: "Pakistan Tours",
+    headline: ["Explore", "Pakistan"],
     eyebrow: "Discover the Beauty of Pakistan",
     image: "/assets/media/images/hero/pakistan-tour.webp",
     webp: undefined,
@@ -68,6 +71,7 @@ const slides = [
   },
   {
     title: "World Tours",
+    headline: ["Discover", "the World"],
     eyebrow: "New Places, Lasting Memories",
     image: "/assets/media/images/hero/world-tour.webp",
     webp: undefined,
@@ -88,6 +92,7 @@ const slides = [
   },
   {
     title: "Ticketing Services",
+    headline: ["Book Your", "Next Flight"],
     focalPoint: "ticketing",
     eyebrow: "Your Next Journey Starts Here",
     image: "/assets/media/images/hero/ticketing.webp",
@@ -105,6 +110,7 @@ const slides = [
   },
   {
     title: "Worldwide Visa Services",
+    headline: ["Worldwide", "Visa Services"],
     focalPoint: "visa",
     eyebrow: "Prepare for What’s Ahead",
     image: "/assets/media/images/hero/visa-services.webp",
@@ -262,6 +268,21 @@ export function JourneyHeroEyebrow() {
   const { active } = useHero();
   return <p className="journey-eyebrow">{slides[active].eyebrow}</p>;
 }
+export function JourneyHeroHeading() {
+  const { active } = useHero();
+  const [first, second] = slides[active].headline;
+  return (
+    <h1 id="journey-title">
+      <span key={first} className="journey-headline-first">
+        <span className="journey-word">{first}</span>
+      </span>{" "}
+      <span key={second} className="journey-headline-accent">
+        <span className="journey-word" style={{ animationDelay: "0.12s" }}>{second}</span>
+      </span>
+    </h1>
+  );
+}
+
 export function JourneyHeroDetails() {
   const { active } = useHero();
   return (

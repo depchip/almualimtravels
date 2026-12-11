@@ -6,6 +6,7 @@ import {
   JourneyHeroBackground,
   JourneyHeroTags,
   JourneyHeroEyebrow,
+  JourneyHeroHeading,
   JourneyHeroDetails,
 } from "@/components/journey-feature-slider";
 import { JourneyMarquee, JourneyParticles } from "@/components/journey-motion";
@@ -52,36 +53,7 @@ export function JourneyHome() {
         <div className="journey-hero-bottom">
           <div className="journey-hero-copy">
             <JourneyHeroEyebrow />
-            <h1 id="journey-title">
-              <span className="journey-headline-first">
-                <span
-                  className="journey-word"
-                  style={{ animationDelay: "0.35s" }}
-                >
-                  Your
-                </span>{" "}
-                <span
-                  className="journey-word"
-                  style={{ animationDelay: "0.47s" }}
-                >
-                  Journey.
-                </span>
-              </span>
-              <span className="journey-headline-accent">
-                <span
-                  className="journey-word"
-                  style={{ animationDelay: "0.65s" }}
-                >
-                  Our
-                </span>{" "}
-                <span
-                  className="journey-word"
-                  style={{ animationDelay: "0.77s" }}
-                >
-                  Responsibility.
-                </span>
-              </span>
-            </h1>
+            <JourneyHeroHeading />
             <JourneyHeroDetails />
           </div>
           <JourneyFeatureSlider />
