@@ -56,13 +56,14 @@ const slides = [
   },
   {
     title: "Pakistan Tours",
-    desktopImage: "/assets/media/images/hero/hunza-karimabad-native.webp",
+    photoCredit: { name: "Adil Riaz", source: "https://commons.wikimedia.org/wiki/File:Upper_kachura.jpg" },
+    desktopImage: "/assets/media/images/hero/skardu-kachura-desktop.webp",
     headline: ["Explore", "Pakistan"],
     eyebrow: "Discover the Beauty of Pakistan",
-    image: "/assets/media/images/hero/hunza-karimabad.webp",
+    image: "/assets/media/images/hero/skardu-kachura.webp",
     webp: undefined,
-    card: "/assets/media/images/hero/hunza-karimabad-card.webp",
-    alt: "Baltit Fort and the village of Karimabad beneath the mountains of Hunza, Pakistan",
+    card: "/assets/media/images/hero/skardu-kachura-card.webp",
+    alt: "Turquoise waters of Upper Kachura Lake surrounded by mountains in Skardu, Pakistan",
     description:
       "From Hunza’s mountain scenery to Skardu’s unforgettable landscapes, discover Pakistan with a journey planned for you.",
     cardTitle: "Pakistan — Closer to Nature",
@@ -355,6 +356,16 @@ export function JourneyFeatureSlider() {
                 alt={slide.alt}
                 loading={i === 0 ? "eager" : "lazy"}
               />
+              {slide.photoCredit && (
+                <a
+                  href={slide.photoCredit.source}
+                  className="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-2 py-1 text-[10px] text-white hover:underline"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {slide.photoCredit.name} / CC BY-SA 4.0
+                </a>
+              )}
             </div>
             <p className="journey-feature-category">
               {String(i + 1).padStart(2, "0")} / 06 · {slide.title}

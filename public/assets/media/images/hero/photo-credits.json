@@ -58,5 +58,21 @@
       1920,
       1080
     ]
+  },
+  {
+    "file": "skardu-kachura-desktop.webp",
+    "variants": [
+      "skardu-kachura.webp",
+      "skardu-kachura-card.webp"
+    ],
+    "author": "Adil Riaz",
+    "source": "https://commons.wikimedia.org/wiki/File:Upper_kachura.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Cropped, resized and converted to WebP.",
+    "size": [
+      2880,
+      1620
+    ]
   }
 ]
