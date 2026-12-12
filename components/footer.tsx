@@ -87,7 +87,20 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="section-shell flex flex-col gap-4 py-5 text-sm text-primary-foreground/70 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-2xl">Copyright © 2025 AlMuallim Travel. All Rights Reserved By AlMuallim</p>
+          <div>
+            <p className="max-w-2xl">Copyright © 2025 AlMuallim Travel. All Rights Reserved By AlMuallim</p>
+            <details className="mt-2 text-xs">
+              <summary className="w-fit cursor-pointer hover:underline">Photo credits</summary>
+              <p className="mt-2">
+                <a className="underline" href="https://commons.wikimedia.org/wiki/File:Upper_kachura.jpg">
+                  Upper Kachura Lake by Adil Riaz
+                </a>
+                {" · "}
+                <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                {" · Cropped and resized"}
+              </p>
+            </details>
+          </div>
           <a
             href="https://hibrinix.com/"
             target="_blank"

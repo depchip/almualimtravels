@@ -56,7 +56,6 @@ const slides = [
   },
   {
     title: "Pakistan Tours",
-    photoCredit: { name: "Adil Riaz", source: "https://commons.wikimedia.org/wiki/File:Upper_kachura.jpg" },
     desktopImage: "/assets/media/images/hero/skardu-kachura-desktop.webp",
     headline: ["Explore", "Pakistan"],
     eyebrow: "Discover the Beauty of Pakistan",
@@ -357,14 +356,6 @@ export function JourneyFeatureSlider() {
                 loading={i === 0 ? "eager" : "lazy"}
               />
             </div>
-            {slide.photoCredit && (
-              <p data-photo-credit className="mt-1.5 text-[10px] text-slate-300">
-                Photo by <a href={slide.photoCredit.source} className="underline">{slide.photoCredit.name}</a>
-                {" · "}
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline">CC BY-SA 4.0</a>
-                {" · Cropped"}
-              </p>
-            )}
             <p className="journey-feature-category">
               {String(i + 1).padStart(2, "0")} / 06 · {slide.title}
             </p>
